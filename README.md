@@ -47,6 +47,7 @@ AlgoVisualizer membantu pengguna memahami cara kerja algoritma dan struktur data
 | Server | Embedded Tomcat |
 | Frontend | HTML5, CSS, Vanilla JavaScript |
 | API | REST JSON |
+| Pengembangan | Spring Boot DevTools dan LiveReload |
 
 ---
 
@@ -72,11 +73,32 @@ java -version
 
 ### Windows
 
-Buka terminal di folder proyek, lalu jalankan:
+Untuk menjalankan aplikasi biasa:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
+
+Untuk mulai pengembangan, jalankan skrip berikut:
+
+```powershell
+.\scripts\dev.cmd
+```
+
+Skrip [dev.cmd](scripts/dev.cmd) memulai Spring Boot sekaligus memantau folder frontend:
+
+- HTML, CSS, dan JavaScript disalin otomatis ke `target/classes/static`.
+- Perubahan frontend dapat dilihat dengan **refresh browser**.
+- Spring Boot DevTools memproses perubahan Java yang terdeteksi.
+- LiveReload aktif pada port `35729`.
+
+Setelah server menyala, buka:
+
+```text
+http://localhost:8080
+```
+
+Untuk menghentikan server dan watcher, tekan `Ctrl+C`.
 
 ### Linux atau macOS
 
@@ -244,6 +266,10 @@ src/main/resources/
         ├── player.js
         ├── tracer.js
         └── renderers/
+
+scripts/
+├── dev.cmd
+└── dev.ps1
 ```
 
 Alur utama aplikasi:
@@ -262,10 +288,16 @@ Browser
 
 ## Perintah Maven
 
-Menjalankan aplikasi:
+Menjalankan aplikasi biasa:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
+```
+
+Menjalankan aplikasi dengan sinkronisasi file frontend:
+
+```powershell
+.\scripts\dev.cmd
 ```
 
 Membuat package:
@@ -306,6 +338,8 @@ Pengaturan default:
 spring.application.name=algovisualizer
 server.port=8080
 server.error.whitelabel.enabled=true
+spring.devtools.restart.enabled=true
+spring.devtools.livereload.enabled=true
 ```
 
 ---
@@ -334,14 +368,16 @@ http://localhost:8080
 
 ### Perubahan frontend tidak muncul
 
-Reload browser dengan cache-disabled:
+Saat menggunakan `.\scripts\dev.cmd`, edit file dalam `src/main/resources/static`, lalu refresh browser:
 
 - Tekan `Ctrl+F5`
 - Atau buka Developer Tools browser dan aktifkan opsi disable cache
 
+Pastikan terminal `dev.cmd` masih berjalan dan tidak menampilkan error.
+
 ### Perubahan Java tidak berjalan
 
-Pastikan server telah dihentikan dan dijalankan ulang setelah mengubah file Java.
+Pertama simpan file Java, tunggu DevTools memulai ulang aplikasi, lalu refresh browser. Jika restart tidak terjadi, hentikan dan jalankan ulang `.\scripts\dev.cmd`.
 
 ### Build gagal
 
