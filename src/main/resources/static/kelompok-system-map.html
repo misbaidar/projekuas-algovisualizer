@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Panduan visual arsitektur dan cara kerja sistem AlgoVisualizer untuk anggota kelompok.">
+    <title>Peta Sistem | AlgoVisualizer</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #090a0f;
+            --surface: #111625;
+            --surface-2: #0c1220;
+            --line: #27334d;
+            --text: #e2e8f0;
+            --muted: #9baac0;
+            --cyan: #00f5d4;
+            --green: #39ff8a;
+            --yellow: #ffe600;
+            --pink: #ff5ba7;
+            --blue: #79a8ff;
+            --shadow: 5px 5px 0 #000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image: radial-gradient(#1b2238 1px, transparent 1px);
+            background-size: 18px 18px;
+            font: 18px/1.55 "Segoe UI", Arial, sans-serif;
+        }
+
+        a {
+            color: var(--cyan);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 4px;
+        }
+
+        code,
+        pre,
+        .eyebrow,
+        .tag,
+        .step-no,
+        .metric-value,
+        .mono {
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        code {
+            color: var(--yellow);
+            overflow-wrap: anywhere;
+        }
+
+        .page {
+            width: min(1220px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 22px 0 64px;
+        }
+
+        .topline,
+        .hero,
+        .section,
+        .footer-note {
+            border: 2px solid var(--line);
+            background: rgba(17, 22, 37, 0.96);
+            box-shadow: var(--shadow);
+        }
+
+        .topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 16px;
+        }
+
+        .brand {
+            color: var(--cyan);
+            font: 700 13px/1.5 Consolas, "Courier New", monospace;
+            letter-spacing: 0.09em;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 7px 10px;
+            border: 1px solid var(--line);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 245, 212, 0.08);
+        }
+
+        .hero {
+            position: relative;
+            margin-top: 18px;
+            padding: clamp(22px, 5vw, 48px);
+            overflow: hidden;
+            border-color: #16675f;
+            background:
+                linear-gradient(115deg, rgba(0, 245, 212, 0.10), transparent 58%),
+                var(--surface);
+        }
+
+        .hero::after {
+            position: absolute;
+            right: -54px;
+            bottom: -96px;
+            width: 260px;
+            height: 260px;
+            border: 2px solid rgba(0, 245, 212, 0.17);
+            content: "";
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 820px;
+            margin: 12px 0 14px;
+            color: var(--cyan);
+            font-size: clamp(30px, 5vw, 54px);
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+        }
+
+        h2 {
+            margin-bottom: 8px;
+            font-size: clamp(23px, 3vw, 31px);
+            line-height: 1.2;
+        }
+
+        h3 {
+            margin-bottom: 8px;
+            font-size: 19px;
+            line-height: 1.3;
+        }
+
+        .lead {
+            max-width: 780px;
+            margin-bottom: 22px;
+            color: #c1ccdc;
+            font-size: 19px;
+        }
+
+        .access-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            max-width: 900px;
+            padding: 13px 15px;
+            border-left: 4px solid var(--yellow);
+            background: rgba(255, 230, 0, 0.07);
+            color: #e8e4c2;
+            font-size: 15px;
+        }
+
+        .access-note strong {
+            color: var(--yellow);
+            white-space: nowrap;
+        }
+
+        .jump-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0 28px;
+        }
+
+        .jump-nav a {
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: #c8d4e5;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .jump-nav a:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .section {
+            margin-top: 22px;
+            padding: clamp(18px, 3vw, 30px);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .section-index {
+            flex: 0 0 auto;
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border: 2px solid var(--cyan);
+            color: var(--cyan);
+            font: 700 14px Consolas, "Courier New", monospace;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .overview-grid,
+        .layer-grid,
+        .algorithm-grid,
+        .boundary-grid,
+        .fields-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .overview-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .info-card,
+        .layer-card,
+        .algo-card,
+        .field-card,
+        .boundary-card {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+        }
+
+        .info-card {
+            border-top: 3px solid var(--cyan);
+        }
+
+        .info-card:nth-child(2) {
+            border-top-color: var(--green);
+        }
+
+        .info-card:nth-child(3) {
+            border-top-color: var(--yellow);
+        }
+
+        .info-card p,
+        .layer-card p,
+        .algo-card p,
+        .field-card p,
+        .boundary-card p {
+            margin-bottom: 0;
+            color: #b7c3d4;
+            font-size: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .diagram-wrap {
+            overflow-x: auto;
+            padding: 10px;
+            border: 1px solid var(--line);
+            background:
+                linear-gradient(rgba(121, 168, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(121, 168, 255, 0.035) 1px, transparent 1px),
+                #0a101d;
+            background-size: 20px 20px;
+        }
+
+        .architecture-svg {
+            display: block;
+            width: 100%;
+            min-width: 760px;
+            height: auto;
+        }
+
+        .architecture-svg text,
+        .algo-svg text {
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .diagram-caption {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .layer-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 14px;
+        }
+
+        .layer-card {
+            border-left: 3px solid var(--blue);
+        }
+
+        .layer-card:nth-child(2),
+        .layer-card:nth-child(3) {
+            border-left-color: var(--cyan);
+        }
+
+        .layer-card:nth-child(4),
+        .layer-card:nth-child(5) {
+            border-left-color: var(--green);
+        }
+
+        .layer-card:nth-child(6) {
+            border-left-color: var(--yellow);
+        }
+
+        .flow-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            counter-reset: flow;
+        }
+
+        .flow-step {
+            position: relative;
+            min-height: 148px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            counter-increment: flow;
+        }
+
+        .flow-step::before {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--cyan);
+            content: "0" counter(flow);
+            font: 700 13px Consolas, "Courier New", monospace;
+        }
+
+        .flow-step:not(:nth-child(4n))::after {
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            color: var(--yellow);
+            content: "➜";
+            font-size: 17px;
+        }
+
+        .flow-step p {
+            margin-bottom: 0;
+            color: #b7c3d4;
+            font-size: 14px;
+        }
+
+        .schema {
+            overflow-x: auto;
+            padding: 18px;
+            border: 1px solid #33425f;
+            background: #070b13;
+            color: #cbd6e5;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .schema .key {
+            color: var(--cyan);
+        }
+
+        .schema .string {
+            color: var(--green);
+        }
+
+        .schema .number {
+            color: var(--yellow);
+        }
+
+        .fields-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 12px;
+        }
+
+        .field-card {
+            padding: 13px;
+        }
+
+        .field-card h3 {
+            color: var(--cyan);
+            font: 700 14px Consolas, "Courier New", monospace;
+        }
+
+        .playback {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .playback-node {
+            min-height: 82px;
+            display: grid;
+            align-content: center;
+            padding: 12px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            text-align: center;
+        }
+
+        .playback-node strong {
+            color: var(--green);
+            font-size: 15px;
+        }
+
+        .playback-node small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .playback-arrow {
+            color: var(--yellow);
+            font-size: 22px;
+        }
+
+        .callout {
+            padding: 13px 15px;
+            border-left: 4px solid var(--pink);
+            background: rgba(255, 91, 167, 0.07);
+            color: #dac3d0;
+            font-size: 15px;
+        }
+
+        .algorithm-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .algo-card {
+            padding: 18px;
+            border-top: 3px solid var(--cyan);
+        }
+
+        .algo-card:nth-child(2) {
+            border-top-color: var(--green);
+        }
+
+        .algo-card:nth-child(3) {
+            border-top-color: var(--yellow);
+        }
+
+        .algo-card:nth-child(4) {
+            border-top-color: var(--blue);
+        }
+
+        .algo-card:nth-child(5) {
+            border-top-color: var(--pink);
+        }
+
+        .algo-card:nth-child(6) {
+            border-top-color: var(--green);
+        }
+
+        .algo-card h3 {
+            margin-bottom: 6px;
+        }
+
+        .algo-subtitle {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .algo-svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 12px 0;
+            border: 1px solid var(--line);
+            background: #090e19;
+        }
+
+        .algo-facts {
+            display: grid;
+            gap: 5px;
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+            color: #bdc9da;
+            font-size: 14px;
+        }
+
+        .algo-facts li::before {
+            margin-right: 8px;
+            color: var(--cyan);
+            content: "›";
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 11px 12px;
+            border: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #0b1421;
+            color: var(--cyan);
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: #c1ccdc;
+        }
+
+        .boundary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .boundary-card {
+            border-left: 3px solid var(--blue);
+        }
+
+        .boundary-card:nth-child(2) {
+            border-left-color: var(--green);
+        }
+
+        .boundary-card:nth-child(3) {
+            border-left-color: var(--yellow);
+        }
+
+        .boundary-card:nth-child(4) {
+            border-left-color: var(--pink);
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            padding: 17px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .footer-note strong {
+            color: var(--yellow);
+        }
+
+        @media (max-width: 850px) {
+            .overview-grid,
+            .layer-grid,
+            .fields-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .flow-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .flow-step::after {
+                display: none;
+            }
+
+            .playback {
+                grid-template-columns: 1fr auto 1fr;
+            }
+
+            .playback-node:nth-of-type(3),
+            .playback-node:nth-of-type(4) {
+                grid-row: 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page {
+                width: min(100% - 20px, 1220px);
+                padding-top: 10px;
+            }
+
+            .topline {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero,
+            .section {
+                padding: 18px;
+            }
+
+            .overview-grid,
+            .layer-grid,
+            .fields-grid,
+            .algorithm-grid,
+            .boundary-grid,
+            .flow-list {
+                grid-template-columns: 1fr;
+            }
+
+            .access-note {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .playback {
+                grid-template-columns: 1fr;
+            }
+
+            .playback-arrow {
+                transform: rotate(90deg);
+                text-align: center;
+            }
+
+            .playback-node:nth-of-type(3),
+            .playback-node:nth-of-type(4) {
+                grid-row: auto;
+            }
+        }
+
+        @media print {
+            :root {
+                color-scheme: light;
+                --bg: #fff;
+                --surface: #fff;
+                --surface-2: #f5f7fa;
+                --line: #aab4c1;
+                --text: #172033;
+                --muted: #49566a;
+                --shadow: none;
+            }
+
+            body {
+                color: #172033;
+                background: #fff;
+                font-size: 12px;
+            }
+
+            .page {
+                width: 100%;
+                padding: 0;
+            }
+
+            .topline,
+            .jump-nav,
+            .back-link {
+                display: none;
+            }
+
+            .hero,
+            .section,
+            .footer-note {
+                break-inside: avoid;
+                box-shadow: none;
+                background: #fff;
+            }
+
+            .info-card p,
+            .layer-card p,
+            .algo-card p,
+            .field-card p,
+            .boundary-card p,
+            td {
+                color: #283548;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+    <header class="topline">
+        <div class="brand">ALGOVISUALIZER <span aria-hidden="true">/</span> PETA SISTEM KELOMPOK</div>
+        <a class="back-link" href="/">← Kembali ke aplikasi</a>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow">Panduan internal · Arsitektur dan cara kerja</div>
+        <h1 id="page-title">Bagaimana sistem ini bekerja?</h1>
+        <p class="lead">
+            AlgoVisualizer menjalankan algoritma di server Java, mencatat kondisi pentingnya sebagai
+            rangkaian snapshot, lalu mengirim seluruh rangkaian itu ke browser. Browser memutar
+            snapshot sebagai animasi dan menyelaraskannya dengan kode Java yang ditampilkan.
+        </p>
+        <div class="access-note">
+            <strong>CATATAN AKSES</strong>
+            <span>
+                Halaman ini sengaja tidak ditautkan dari menu aplikasi. Ini hanya halaman tersembunyi
+                berdasarkan alamat, bukan halaman privat dengan autentikasi: siapa pun yang mengetahui
+                URL dapat membukanya selama server dapat diakses.
+            </span>
+        </div>
+    </section>
+
+    <nav class="jump-nav" aria-label="Daftar bagian halaman">
+        <a href="#ringkasan">Ringkasan</a>
+        <a href="#arsitektur">Peta arsitektur</a>
+        <a href="#alur">Alur simulasi</a>
+        <a href="#snapshot">Snapshot</a>
+        <a href="#pemutar">Pemutar</a>
+        <a href="#algoritma">6 algoritma</a>
+        <a href="#batas-sistem">Batas sistem</a>
+    </nav>
+
+    <section class="section" id="ringkasan" aria-labelledby="ringkasan-title">
+        <div class="section-head">
+            <div class="section-index">01</div>
+            <div>
+                <h2 id="ringkasan-title">Ringkasan dalam satu menit</h2>
+                <p>Tiga ide sederhana untuk memahami keseluruhan aplikasi.</p>
+            </div>
+        </div>
+        <div class="overview-grid">
+            <article class="info-card">
+                <span class="tag">Peran server</span>
+                <h3>Berpikir dan mencatat</h3>
+                <p>Server Java menerima input, memvalidasi data, menjalankan satu algoritma sampai selesai, lalu merekam langkah-langkahnya.</p>
+            </article>
+            <article class="info-card">
+                <span class="tag">Peran browser</span>
+                <h3>Menampilkan dan memutar</h3>
+                <p>Browser meminta simulasi, menerima snapshot, lalu menggambar struktur data dan kode aktif. Tombol playback bekerja di browser.</p>
+            </article>
+            <article class="info-card">
+                <span class="tag">Pola utama</span>
+                <h3>Rekam dahulu, putar kemudian</h3>
+                <p>Animasi bukan streaming langkah satu per satu dari server. Seluruh daftar snapshot dikirim dalam satu respons JSON.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" id="arsitektur" aria-labelledby="arsitektur-title">
+        <div class="section-head">
+            <div class="section-index">02</div>
+            <div>
+                <h2 id="arsitektur-title">Peta arsitektur</h2>
+                <p>Setiap lapisan punya tugas khusus. Panah biru menunjukkan permintaan, panah hijau menunjukkan respons.</p>
+            </div>
+        </div>
+        <div class="diagram-wrap">
+            <svg class="architecture-svg" viewBox="0 0 1080 500" role="img" aria-labelledby="arch-title arch-desc">
+                <title id="arch-title">Arsitektur AlgoVisualizer</title>
+                <desc id="arch-desc">Browser mengirim request melalui api.js ke controller Spring, service algoritma membuat snapshot, lalu SimulationResponse dikirim kembali untuk dirender.</desc>
+                <defs>
+                    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                        <path d="M0,0 L10,5 L0,10 z" fill="#79a8ff"/>
+                    </marker>
+                    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                        <path d="M0,0 L10,5 L0,10 z" fill="#39ff8a"/>
+                    </marker>
+                </defs>
+
+                <rect x="22" y="52" width="270" height="360" fill="#111625" stroke="#00f5d4" stroke-width="2"/>
+                <text x="42" y="82" fill="#00f5d4" font-size="17" font-weight="700">BROWSER · FRONTEND</text>
+                <rect x="42" y="105" width="230" height="55" fill="#0c1220" stroke="#40506d"/>
+                <text x="57" y="130" fill="#e2e8f0" font-size="15" font-weight="700">index.html + style.css</text>
+                <text x="57" y="149" fill="#9baac0" font-size="12">kerangka halaman dan tema</text>
+                <rect x="42" y="175" width="230" height="70" fill="#0c1220" stroke="#40506d"/>
+                <text x="57" y="201" fill="#e2e8f0" font-size="15" font-weight="700">app.js + api.js</text>
+                <text x="57" y="222" fill="#9baac0" font-size="12">input, navigasi, REST request</text>
+                <rect x="42" y="260" width="230" height="70" fill="#0c1220" stroke="#40506d"/>
+                <text x="57" y="286" fill="#e2e8f0" font-size="15" font-weight="700">player.js + tracer.js</text>
+                <text x="57" y="307" fill="#9baac0" font-size="12">indeks playback dan baris kode</text>
+                <rect x="42" y="345" width="230" height="45" fill="#0c1220" stroke="#40506d"/>
+                <text x="57" y="373" fill="#e2e8f0" font-size="15" font-weight="700">6 renderer visual</text>
+
+                <rect x="400" y="78" width="250" height="105" fill="#111625" stroke="#79a8ff" stroke-width="2"/>
+                <text x="425" y="111" fill="#79a8ff" font-size="17" font-weight="700">SPRING CONTROLLER</text>
+                <text x="425" y="140" fill="#e2e8f0" font-size="14">GET /api/menus</text>
+                <text x="425" y="162" fill="#e2e8f0" font-size="14">POST /api/simulate/{menu}</text>
+
+                <rect x="400" y="235" width="250" height="145" fill="#111625" stroke="#39ff8a" stroke-width="2"/>
+                <text x="425" y="268" fill="#39ff8a" font-size="17" font-weight="700">SERVICE ALGORITMA</text>
+                <text x="425" y="297" fill="#e2e8f0" font-size="13">Sort · Set · Linked List</text>
+                <text x="425" y="319" fill="#e2e8f0" font-size="13">BST · Hash Table · BFS</text>
+                <text x="425" y="349" fill="#9baac0" font-size="12">validasi + eksekusi simulasi</text>
+
+                <rect x="760" y="190" width="280" height="185" fill="#111625" stroke="#ffe600" stroke-width="2"/>
+                <text x="785" y="223" fill="#ffe600" font-size="17" font-weight="700">HASIL SIMULASI</text>
+                <rect x="785" y="242" width="230" height="48" fill="#0c1220" stroke="#40506d"/>
+                <text x="800" y="272" fill="#e2e8f0" font-size="14">SnapshotRecorder → daftar langkah</text>
+                <rect x="785" y="300" width="230" height="53" fill="#0c1220" stroke="#40506d"/>
+                <text x="800" y="322" fill="#e2e8f0" font-size="14">SimulationResponse</text>
+                <text x="800" y="341" fill="#9baac0" font-size="12">sourceCode + snapshots + meta</text>
+
+                <path d="M292 172 C340 172, 350 130, 397 130" fill="none" stroke="#79a8ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+                <text x="310" y="145" fill="#79a8ff" font-size="12">HTTP JSON</text>
+                <path d="M650 131 C705 131, 706 218, 757 218" fill="none" stroke="#39ff8a" stroke-width="3" marker-end="url(#arrow-green)"/>
+                <path d="M525 183 L525 232" fill="none" stroke="#79a8ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+                <path d="M650 306 L757 306" fill="none" stroke="#39ff8a" stroke-width="3" marker-end="url(#arrow-green)"/>
+                <path d="M760 370 C678 460, 374 450, 283 370" fill="none" stroke="#39ff8a" stroke-width="3" marker-end="url(#arrow-green)"/>
+                <text x="470" y="435" fill="#39ff8a" font-size="12">JSON kembali → render → playback lokal</text>
+            </svg>
+        </div>
+        <p class="diagram-caption">
+            Frontend disajikan sebagai file statis dari Spring Boot. Karena browser dan API berasal dari aplikasi yang sama,
+            frontend memanggil path relatif seperti <code>/api/menus</code> tanpa layanan frontend/backend terpisah.
+        </p>
+
+        <div class="layer-grid" aria-label="Tanggung jawab komponen">
+            <article class="layer-card">
+                <span class="tag">Tampilan</span>
+                <h3>HTML + CSS</h3>
+                <p>Menyediakan layout, kontrol, panel visual, dan gaya tampilan. Tidak menjalankan algoritma.</p>
+            </article>
+            <article class="layer-card">
+                <span class="tag">Koordinator browser</span>
+                <h3>app.js</h3>
+                <p>Menyimpan pilihan menu dan mode, memeriksa format input di UI, mengirim simulasi, lalu menghubungkan hasil dengan player dan renderer.</p>
+            </article>
+            <article class="layer-card">
+                <span class="tag">Jaringan</span>
+                <h3>api.js</h3>
+                <p>Mengirim request HTTP JSON dan mengubah respons error API menjadi pesan yang bisa ditampilkan di halaman.</p>
+            </article>
+            <article class="layer-card">
+                <span class="tag">Pintu masuk API</span>
+                <h3>SimulationController</h3>
+                <p>Melayani daftar menu dan memilih service berdasarkan ID menu pada URL simulasi.</p>
+            </article>
+            <article class="layer-card">
+                <span class="tag">Mesin simulasi</span>
+                <h3>Service + SnapshotRecorder</h3>
+                <p>Memvalidasi input pada server, menjalankan logika algoritma, dan merekam perubahan state.</p>
+            </article>
+            <article class="layer-card">
+                <span class="tag">Penyaji</span>
+                <h3>Player + Tracer + Renderer</h3>
+                <p>Memilih snapshot aktif, menggambar struktur yang sesuai, menampilkan deskripsi, dan menyorot baris kode.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" id="alur" aria-labelledby="alur-title">
+        <div class="section-head">
+            <div class="section-index">03</div>
+            <div>
+                <h2 id="alur-title">Perjalanan satu simulasi</h2>
+                <p>Urutan dari tombol SIMULATE sampai satu snapshot terlihat di layar.</p>
+            </div>
+        </div>
+        <div class="flow-list">
+            <article class="flow-step">
+                <h3>Pilih materi</h3>
+                <p>Browser meminta konfigurasi menu lewat <code>GET /api/menus</code>: preset, batas input, dan pilihan operasi.</p>
+            </article>
+            <article class="flow-step">
+                <h3>Kirim permintaan</h3>
+                <p><code>app.js</code> membentuk <code>mode</code>, <code>data</code>, dan <code>options</code>, lalu <code>api.js</code> mengirim POST.</p>
+            </article>
+            <article class="flow-step">
+                <h3>Validasi &amp; hitung</h3>
+                <p>Controller memilih service. Service memeriksa batas dan format lagi, lalu menjalankan algoritma seluruhnya.</p>
+            </article>
+            <article class="flow-step">
+                <h3>Rekam perubahan</h3>
+                <p>Pada tiap langkah yang penting, service membuat snapshot berisi state, penjelasan, pointer, highlight, dan activeLine.</p>
+            </article>
+            <article class="flow-step">
+                <h3>Kirim hasil</h3>
+                <p>Service mengemas kode contoh, kumpulan snapshot, dan metadata ke dalam satu <code>SimulationResponse</code>.</p>
+            </article>
+            <article class="flow-step">
+                <h3>Siapkan pemutar</h3>
+                <p>Frontend menggambar kode, memuat snapshot, dan mulai dari indeks pertama. Tidak ada panggilan API untuk setiap langkah.</p>
+            </article>
+            <article class="flow-step">
+                <h3>Gambar tampilan</h3>
+                <p>Renderer sesuai menu membaca state snapshot. Tracer membaca <code>activeLine</code>; terminal menampilkan deskripsinya.</p>
+            </article>
+            <article class="flow-step">
+                <h3>Kontrol pemutaran</h3>
+                <p>Play, pause, next, previous, reset, dan kecepatan hanya mengubah indeks/waktu pemutaran di browser.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" id="snapshot" aria-labelledby="snapshot-title">
+        <div class="section-head">
+            <div class="section-index">04</div>
+            <div>
+                <h2 id="snapshot-title">Snapshot: satu foto dari proses</h2>
+                <p>Snapshot adalah kontrak data antara backend dan frontend. Snapshot tidak menyimpan objek Java mentah; isinya dibentuk menjadi data yang dapat dikirim sebagai JSON.</p>
+            </div>
+        </div>
+        <pre class="schema" aria-label="Contoh bentuk objek snapshot"><span class="key">{
+  "stepNumber"</span>: <span class="number">7</span>,
+  <span class="key">"activeLine"</span>: <span class="number">8</span>,
+  <span class="key">"description"</span>: <span class="string">"Elemen yang lebih besar digeser ke kanan."</span>,
+  <span class="key">"state"</span>: {
+    <span class="key">"array"</span>: [<span class="number">12</span>, <span class="number">34</span>, <span class="number">34</span>, <span class="number">9</span>],
+    <span class="key">"sortedUntil"</span>: <span class="number">2</span>,
+    <span class="key">"length"</span>: <span class="number">4</span>
+  },
+  <span class="key">"pointers"</span>: { <span class="key">"i"</span>: <span class="number">2</span>, <span class="key">"j"</span>: <span class="number">1</span>, <span class="key">"key"</span>: <span class="number">9</span> },
+  <span class="key">"highlightedIds"</span>: [<span class="number">2</span>]
+}</pre>
+        <div class="fields-grid">
+            <article class="field-card">
+                <h3>stepNumber</h3>
+                <p>Urutan snapshot di daftar; dihitung mulai dari 1.</p>
+            </article>
+            <article class="field-card">
+                <h3>activeLine</h3>
+                <p>Nomor baris 1-based pada source code Java yang sedang dijelaskan.</p>
+            </article>
+            <article class="field-card">
+                <h3>description</h3>
+                <p>Kalimat untuk terminal log, menjelaskan perubahan atau pemeriksaan saat itu.</p>
+            </article>
+            <article class="field-card">
+                <h3>state</h3>
+                <p>Data yang dibutuhkan renderer untuk menggambar array, node, bucket, graf, queue, atau visited.</p>
+            </article>
+            <article class="field-card">
+                <h3>pointers</h3>
+                <p>Variabel aktif seperti <code>i</code>, <code>key</code>, <code>curr</code>, <code>head</code>, atau <code>front</code>.</p>
+            </article>
+            <article class="field-card">
+                <h3>highlightedIds</h3>
+                <p>Indeks atau ID yang diberi sorotan khusus, misalnya elemen pembanding atau node yang ditemukan.</p>
+            </article>
+        </div>
+        <p class="callout" style="margin-top: 16px">
+            <strong>Hubungan penting:</strong> service mencatat snapshot, tetapi renderer yang menentukan cara menggambarnya.
+            Karena bentuk <code>state</code> berbeda per menu, renderer Sort membaca <code>state.array</code>, sedangkan renderer BFS membaca
+            <code>state.nodes</code>, <code>state.edges</code>, <code>state.queue</code>, dan <code>state.visited</code>.
+        </p>
+    </section>
+
+    <section class="section" id="pemutar" aria-labelledby="pemutar-title">
+        <div class="section-head">
+            <div class="section-index">05</div>
+            <div>
+                <h2 id="pemutar-title">Cara kerja playback dan Java tracer</h2>
+                <p>Animasi mengubah snapshot yang sedang dipilih, bukan menjalankan ulang algoritma.</p>
+            </div>
+        </div>
+        <div class="playback" aria-label="Alur pemutaran snapshot">
+            <div class="playback-node">
+                <strong>Daftar snapshot</strong>
+                <small>hasil satu respons API</small>
+            </div>
+            <div class="playback-arrow" aria-hidden="true">→</div>
+            <div class="playback-node">
+                <strong>Player index</strong>
+                <small>snapshot ke-n sedang aktif</small>
+            </div>
+            <div class="playback-arrow" aria-hidden="true">→</div>
+            <div class="playback-node">
+                <strong>Render ulang</strong>
+                <small>kanvas + deskripsi + kode</small>
+            </div>
+            <div class="playback-arrow" aria-hidden="true">→</div>
+            <div class="playback-node">
+                <strong>Timer browser</strong>
+                <small>maju sesuai kecepatan</small>
+            </div>
+        </div>
+        <div class="overview-grid">
+            <article class="info-card">
+                <span class="tag">Kecepatan</span>
+                <h3>Jeda dasar 850 ms</h3>
+                <p>Player membagi jeda dasar dengan nilai speed. Nilai lebih tinggi berarti perpindahan antar-snapshot lebih cepat.</p>
+            </article>
+            <article class="info-card">
+                <span class="tag">Batas akhir</span>
+                <h3>Berhenti otomatis</h3>
+                <p>Ketika snapshot terakhir tampil, player berhenti. Menekan Play setelah itu memulai lagi dari snapshot pertama.</p>
+            </article>
+            <article class="info-card">
+                <span class="tag">Tracer</span>
+                <h3>Penanda baris ajar</h3>
+                <p><code>CodeLibrary</code> menyimpan teks contoh Java; nilai <code>activeLine</code> mengarahkan highlight ke nomor baris terkait.</p>
+            </article>
+        </div>
+        <p class="callout" style="margin-top: 16px">
+            Kode pada panel tracer adalah representasi untuk pembelajaran yang dipetakan secara manual ke snapshot.
+            Ini bukan debugger JVM yang menghentikan dan memeriksa baris kode yang sedang berjalan. Algoritma nyata dijalankan
+            oleh service; snapshot-nya yang diselaraskan dengan source code penjelas. Karena itu bentuk di kode penjelas
+            tidak selalu sama dengan wadah internal service: misalnya Set ditampilkan sebagai array manual, sedangkan
+            service menyimpan itemnya di <code>List</code>; state snapshot lalu diubah menjadi struktur JSON untuk renderer.
+        </p>
+    </section>
+
+    <section class="section" id="algoritma" aria-labelledby="algoritma-title">
+        <div class="section-head">
+            <div class="section-index">06</div>
+            <div>
+                <h2 id="algoritma-title">Enam mesin simulasi</h2>
+                <p>Diagram mini memperlihatkan ide inti tiap menu. Batas input menjelaskan skala simulasi yang diterima sistem.</p>
+            </div>
+        </div>
+        <div class="algorithm-grid">
+            <article class="algo-card">
+                <span class="tag">Menu 01 · SortingService</span>
+                <h3>Insertion Sort</h3>
+                <p class="algo-subtitle">Ambil satu nilai, geser nilai lebih besar, lalu sisipkan pada posisi yang benar.</p>
+                <svg class="algo-svg" viewBox="0 0 500 125" role="img" aria-label="Insertion sort: sorted prefix dan key yang akan disisipkan">
+                    <rect x="18" y="34" width="68" height="52" fill="#123d36" stroke="#39ff8a" stroke-width="2"/>
+                    <rect x="92" y="34" width="68" height="52" fill="#123d36" stroke="#39ff8a" stroke-width="2"/>
+                    <rect x="166" y="34" width="68" height="52" fill="#2a2440" stroke="#ff5ba7" stroke-width="2"/>
+                    <rect x="240" y="34" width="68" height="52" fill="#3c3710" stroke="#ffe600" stroke-width="2"/>
+                    <text x="52" y="66" text-anchor="middle" fill="#e2e8f0" font-size="17">12</text>
+                    <text x="126" y="66" text-anchor="middle" fill="#e2e8f0" font-size="17">34</text>
+                    <text x="200" y="66" text-anchor="middle" fill="#ffb5d5" font-size="17">45</text>
+                    <text x="274" y="66" text-anchor="middle" fill="#ffe600" font-size="17">9</text>
+                    <path d="M275 28 C300 4 200 4 200 26" fill="none" stroke="#ffe600" stroke-width="2"/>
+                    <text x="350" y="54" fill="#39ff8a" font-size="14">prefix terurut →</text>
+                    <text x="350" y="77" fill="#ffe600" font-size="14">key disisipkan</text>
+                    <text x="20" y="108" fill="#9baac0" font-size="12">Geser elemen bernilai lebih besar ke kanan.</text>
+                </svg>
+                <ul class="algo-facts">
+                    <li>Preset: 34, 12, 45, 9, 27, 18.</li>
+                    <li>Maksimal 10 angka, rentang 1–99.</li>
+                    <li>Rata-rata dan kasus terburuk: O(n²); terbaik: O(n).</li>
+                </ul>
+            </article>
+
+            <article class="algo-card">
+                <span class="tag">Menu 02 · SetService</span>
+                <h3>Set / Himpunan</h3>
+                <p class="algo-subtitle">Periksa setiap item terhadap item unik yang sudah diterima.</p>
+                <svg class="algo-svg" viewBox="0 0 500 125" role="img" aria-label="Set: antrean item melewati pemeriksaan contains sebelum masuk atau ditolak">
+                    <rect x="18" y="30" width="116" height="62" fill="#101b2c" stroke="#79a8ff" stroke-width="2"/>
+                    <text x="76" y="54" text-anchor="middle" fill="#79a8ff" font-size="14">INPUT QUEUE</text>
+                    <text x="76" y="78" text-anchor="middle" fill="#e2e8f0" font-size="15">A · B · A · C</text>
+                    <path d="M137 61 H183" stroke="#ffe600" stroke-width="2"/>
+                    <path d="M177 56 L185 61 L177 66" fill="none" stroke="#ffe600" stroke-width="2"/>
+                    <rect x="190" y="30" width="120" height="62" fill="#101b2c" stroke="#ffe600" stroke-width="2"/>
+                    <text x="250" y="55" text-anchor="middle" fill="#ffe600" font-size="14">CONTAINS?</text>
+                    <text x="250" y="77" text-anchor="middle" fill="#9baac0" font-size="12">scan satu per satu</text>
+                    <path d="M314 49 H355" stroke="#39ff8a" stroke-width="2"/>
+                    <path d="M349 44 L357 49 L349 54" fill="none" stroke="#39ff8a" stroke-width="2"/>
+                    <text x="366" y="45" fill="#39ff8a" font-size="13">baru: ADD</text>
+                    <path d="M314 76 H355" stroke="#ff5ba7" stroke-width="2"/>
+                    <path d="M349 71 L357 76 L349 81" fill="none" stroke="#ff5ba7" stroke-width="2"/>
+                    <text x="366" y="82" fill="#ff5ba7" font-size="13">duplikat: TOLAK</text>
+                    <text x="20" y="112" fill="#9baac0" font-size="12">Urutan unik: A, B, C · duplikat A masuk rejected.</text>
+                </svg>
+                <ul class="algo-facts">
+                    <li>Preset: A, B, A, C, B, D.</li>
+                    <li>Maksimal 8 item teks atau angka.</li>
+                    <li>Pencarian linear tiap item; kasus terburuk O(n²) untuk membangun set.</li>
+                </ul>
+            </article>
+
+            <article class="algo-card">
+                <span class="tag">Menu 03 · LinkedListService</span>
+                <h3>Singly Linked List</h3>
+                <p class="algo-subtitle">Setiap node menyimpan data dan alamat node berikutnya.</p>
+                <svg class="algo-svg" viewBox="0 0 500 125" role="img" aria-label="Linked list: head menunjuk node 10, 25, 40, lalu null">
+                    <text x="17" y="61" fill="#ffe600" font-size="13">HEAD</text>
+                    <path d="M55 57 H76" stroke="#ffe600" stroke-width="2"/>
+                    <path d="M70 52 L78 57 L70 62" fill="none" stroke="#ffe600" stroke-width="2"/>
+                    <g fill="#101b2c" stroke="#00f5d4" stroke-width="2">
+                        <rect x="82" y="31" width="80" height="52"/><rect x="195" y="31" width="80" height="52"/>
+                        <rect x="308" y="31" width="80" height="52"/>
+                    </g>
+                    <g stroke="#40506d">
+                        <path d="M135 31 V83"/><path d="M248 31 V83"/><path d="M361 31 V83"/>
+                    </g>
+                    <g fill="#e2e8f0" font-size="14" text-anchor="middle">
+                        <text x="108" y="62">10</text><text x="221" y="62">25</text><text x="334" y="62">40</text>
+                    </g>
+                    <g stroke="#39ff8a" stroke-width="2" fill="none">
+                        <path d="M163 57 H190"/><path d="M276 57 H303"/><path d="M389 57 H425"/>
+                    </g>
+                    <g stroke="#39ff8a" stroke-width="2">
+                        <path d="M184 52 L192 57 L184 62"/><path d="M297 52 L305 57 L297 62"/><path d="M419 52 L427 57 L419 62"/>
+                    </g>
+                    <text x="432" y="62" fill="#ff5ba7" font-size="14">null</text>
+                    <text x="20" y="108" fill="#9baac0" font-size="12">APPEND = sambung ekor · PREPEND = pindah HEAD · DELETE = hapus ekor</text>
+                </svg>
+                <ul class="algo-facts">
+                    <li>Preset: 10, 25, 40, 55; maksimal 7 node (1–99).</li>
+                    <li>PREPEND membalik urutan input karena setiap nilai ditaruh di depan.</li>
+                    <li>DELETE menjalankan insertLast untuk input, lalu menghapus node terakhir.</li>
+                </ul>
+            </article>
+
+            <article class="algo-card">
+                <span class="tag">Menu 04 · BstService</span>
+                <h3>Binary Search Tree</h3>
+                <p class="algo-subtitle">Nilai lebih kecil berjalan ke kiri; nilai lebih besar ke kanan.</p>
+                <svg class="algo-svg" viewBox="0 0 500 145" role="img" aria-label="Contoh BST seimbang dengan akar 50, anak 30 dan 70">
+                    <g stroke="#79a8ff" stroke-width="2">
+                        <path d="M250 41 L160 84"/><path d="M250 41 L340 84"/>
+                        <path d="M160 98 L112 125"/><path d="M160 98 L208 125"/>
+                        <path d="M340 98 L292 125"/><path d="M340 98 L388 125"/>
+                    </g>
+                    <g fill="#101b2c" stroke="#ffe600" stroke-width="2">
+                        <circle cx="250" cy="31" r="20"/>
+                    </g>
+                    <g fill="#101b2c" stroke="#00f5d4" stroke-width="2">
+                        <circle cx="160" cy="89" r="18"/><circle cx="340" cy="89" r="18"/>
+                    </g>
+                    <g fill="#e2e8f0" text-anchor="middle" font-size="13">
+                        <text x="250" y="36">50</text><text x="160" y="94">30</text><text x="340" y="94">70</text>
+                        <text x="112" y="131">20</text><text x="208" y="131">40</text><text x="292" y="131">60</text><text x="388" y="131">80</text>
+                    </g>
+                    <g fill="#101b2c" stroke="#39ff8a" stroke-width="2">
+                        <circle cx="112" cy="126" r="14"/><circle cx="208" cy="126" r="14"/>
+                        <circle cx="292" cy="126" r="14"/><circle cx="388" cy="126" r="14"/>
+                    </g>
+                    <g fill="#e2e8f0" text-anchor="middle" font-size="12">
+                        <text x="112" y="130">20</text><text x="208" y="130">40</text><text x="292" y="130">60</text><text x="388" y="130">80</text>
+                    </g>
+                </svg>
+                <ul class="algo-facts">
+                    <li>Preset: 50, 30, 70, 20, 40, 60, 80; maksimal 9 node (1–99).</li>
+                    <li>Nilai duplikat diabaikan.</li>
+                    <li>SEARCH membangun tree dari semua nilai lalu mencari nilai terakhir. Karena target diambil dari input yang sudah dimasukkan, mode ini pada praktiknya selalu mencari nilai yang ada.</li>
+                </ul>
+            </article>
+
+            <article class="algo-card">
+                <span class="tag">Menu 05 · HashTableService</span>
+                <h3>Hash Table · Separate Chaining</h3>
+                <p class="algo-subtitle">Rumus hash memilih bucket. Key dengan bucket sama disambung dalam rantai.</p>
+                <svg class="algo-svg" viewBox="0 0 500 135" role="img" aria-label="Hash table bucket 1 berisi rantai key 15 lalu 22">
+                    <text x="19" y="28" fill="#ffe600" font-size="14">15 % 7 = 1</text>
+                    <rect x="20" y="42" width="82" height="32" fill="#101b2c" stroke="#40506d"/>
+                    <rect x="20" y="77" width="82" height="32" fill="#13251f" stroke="#39ff8a" stroke-width="2"/>
+                    <rect x="20" y="112" width="82" height="18" fill="#101b2c" stroke="#40506d"/>
+                    <text x="61" y="63" text-anchor="middle" fill="#9baac0" font-size="13">bucket 0</text>
+                    <text x="61" y="98" text-anchor="middle" fill="#39ff8a" font-size="13">bucket 1</text>
+                    <text x="61" y="126" text-anchor="middle" fill="#9baac0" font-size="12">bucket 2</text>
+                    <path d="M105 93 H142" stroke="#39ff8a" stroke-width="2"/>
+                    <path d="M136 88 L144 93 L136 98" fill="none" stroke="#39ff8a" stroke-width="2"/>
+                    <rect x="148" y="71" width="94" height="42" fill="#101b2c" stroke="#00f5d4" stroke-width="2"/>
+                    <rect x="270" y="71" width="94" height="42" fill="#101b2c" stroke="#ff5ba7" stroke-width="2"/>
+                    <text x="195" y="97" text-anchor="middle" fill="#e2e8f0" font-size="14">15 : A</text>
+                    <text x="317" y="97" text-anchor="middle" fill="#e2e8f0" font-size="14">22 : B</text>
+                    <path d="M245 92 H265" stroke="#ffe600" stroke-width="2"/>
+                    <path d="M259 87 L267 92 L259 97" fill="none" stroke="#ffe600" stroke-width="2"/>
+                    <text x="382" y="91" fill="#ff5ba7" font-size="13">collision</text>
+                    <text x="382" y="110" fill="#9baac0" font-size="12">tetap bucket 1</text>
+                    <text x="20" y="128" fill="#9baac0" font-size="11">Contoh: 15 dan 22 sama-sama memiliki sisa bagi 1.</text>
+                </svg>
+                <ul class="algo-facts">
+                    <li>7 bucket, key 0–99, maksimal 6 key; value A–F mengikuti urutan input.</li>
+                    <li>INSERT menampilkan proses penyambungan; SEARCH menelusuri bucket key terakhir. Karena key itu lebih dulu dimasukkan, mode SEARCH mencari key yang ada.</li>
+                    <li>Pencarian rata-rata O(1) dengan distribusi baik; terburuk O(n) pada satu rantai.</li>
+                </ul>
+            </article>
+
+            <article class="algo-card">
+                <span class="tag">Menu 06 · GraphBfsService</span>
+                <h3>Graf BFS</h3>
+                <p class="algo-subtitle">Kunjungi tetangga per lapisan dengan antrean FIFO.</p>
+                <svg class="algo-svg" viewBox="0 0 500 145" role="img" aria-label="BFS dimulai dari A, memasukkan B dan C ke queue, lalu mengunjungi D dan E">
+                    <g stroke="#40506d" stroke-width="2">
+                        <path d="M85 70 L190 38"/><path d="M85 70 L190 105"/><path d="M210 38 L320 38"/>
+                        <path d="M210 105 L320 105"/><path d="M340 38 L435 70"/><path d="M340 105 L435 70"/>
+                    </g>
+                    <g fill="#101b2c" stroke="#ffe600" stroke-width="2">
+                        <circle cx="75" cy="70" r="22"/>
+                    </g>
+                    <g fill="#101b2c" stroke="#39ff8a" stroke-width="2">
+                        <circle cx="200" cy="38" r="20"/><circle cx="200" cy="105" r="20"/>
+                        <circle cx="330" cy="38" r="20"/><circle cx="330" cy="105" r="20"/>
+                    </g>
+                    <circle cx="445" cy="70" r="22" fill="#101b2c" stroke="#79a8ff" stroke-width="2"/>
+                    <g fill="#e2e8f0" text-anchor="middle" font-size="14">
+                        <text x="75" y="75">A</text><text x="200" y="43">B</text><text x="200" y="110">C</text>
+                        <text x="330" y="43">D</text><text x="330" y="110">E</text><text x="445" y="75">F</text>
+                    </g>
+                    <text x="22" y="137" fill="#ffe600" font-size="12">START</text>
+                    <text x="151" y="137" fill="#39ff8a" font-size="12">depth 1</text>
+                    <text x="290" y="137" fill="#39ff8a" font-size="12">depth 2</text>
+                </svg>
+                <ul class="algo-facts">
+                    <li>Preset: edge A-B, A-C, B-D, C-E, D-F, E-F; graf tak berarah.</li>
+                    <li>Input manual maksimal 6 edge; simpul hanya muncul jika ada pada edge.</li>
+                    <li>Start dipilih dari simpul A–F yang benar-benar ada. Kompleksitas BFS O(V + E).</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="api-title">
+        <div class="section-head">
+            <div class="section-index">07</div>
+            <div>
+                <h2 id="api-title">Kontrak komunikasi dan penanganan hasil</h2>
+                <p>API adalah batas antara antarmuka browser dan mesin algoritma.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Permintaan</th>
+                    <th>Tujuan</th>
+                    <th>Hasil utama</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>GET /api/menus</code></td>
+                    <td>Memberi daftar menu beserta preset, batas input, status, dan opsi.</td>
+                    <td>Array metadata menu untuk membangun navigasi dan form.</td>
+                </tr>
+                <tr>
+                    <td><code>POST /api/simulate/{menu}</code></td>
+                    <td>Meminta service menjalankan simulasi untuk satu materi.</td>
+                    <td><code>menu</code>, <code>sourceCode</code>, <code>codeLanguage</code>, <code>snapshots</code>, dan <code>meta</code>.</td>
+                </tr>
+                <tr>
+                    <td>Input tidak valid</td>
+                    <td>Service menolak mode, angka, jumlah data, operasi, edge, atau simpul awal yang tidak sesuai.</td>
+                    <td>HTTP 400 dengan JSON <code>{"error":"..."}</code>.</td>
+                </tr>
+                <tr>
+                    <td>Menu tidak dikenal</td>
+                    <td>Controller tidak menemukan ID menu yang didukung.</td>
+                    <td>HTTP 501 dengan keterangan menu tidak tersedia.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="diagram-caption">
+            Validasi di browser membantu memberi feedback cepat, tetapi validasi server tetap menjadi pemeriksaan utama.
+            Request dapat dibuat tanpa menggunakan UI sehingga backend tidak mengandalkan validasi frontend.
+        </p>
+    </section>
+
+    <section class="section" id="batas-sistem" aria-labelledby="batas-title">
+        <div class="section-head">
+            <div class="section-index">08</div>
+            <div>
+                <h2 id="batas-title">Batas dan perilaku sistem</h2>
+                <p>Ini menjelaskan apa yang terjadi setelah request selesai dan apa yang tidak disimpan aplikasi.</p>
+            </div>
+        </div>
+        <div class="boundary-grid">
+            <article class="boundary-card">
+                <span class="tag">Satu request</span>
+                <h3>Simulasi berjalan utuh di server</h3>
+                <p>Controller memanggil service secara sinkron. Service menyelesaikan seluruh algoritma dan mengembalikan snapshot dalam respons yang sama; bukan event streaming atau WebSocket.</p>
+            </article>
+            <article class="boundary-card">
+                <span class="tag">Tidak ada database</span>
+                <h3>Hasil bersifat sementara</h3>
+                <p>Struktur, pointer, dan snapshot dibuat di memori untuk request tersebut. Tidak ada akun, penyimpanan riwayat, atau database. Refresh halaman menghapus simulasi yang sedang berada di browser.</p>
+            </article>
+            <article class="boundary-card">
+                <span class="tag">Batas edukasi</span>
+                <h3>Input sengaja dibatasi</h3>
+                <p>Batas input menjaga jumlah langkah dan ukuran respons tetap cocok untuk demonstrasi. Sistem ini bukan benchmark untuk dataset besar atau analisis performa produksi.</p>
+            </article>
+            <article class="boundary-card">
+                <span class="tag">Alamat tersembunyi</span>
+                <h3>Tidak sama dengan akses privat</h3>
+                <p>Halaman panduan ini tidak muncul pada navigasi utama, tetapi file statis dapat diakses langsung berdasarkan URL. Tidak ada password atau kontrol akses yang melindunginya.</p>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer-note">
+        <strong>Alamat halaman kelompok:</strong>
+        <code>/kelompok-system-map.html</code>
+        <span> · Ketik alamat lengkap setelah host aplikasi, misalnya <code>http://localhost:8080/kelompok-system-map.html</code>.</span>
+    </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Anggota — AlgoVisualizer</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121721; --panel2:#1b2230; --line:#27303d;
+    --ink:#e6edf3; --muted:#8b97a8; --accent:#5fb3d4; --accent2:#f0a36a;
+    --ok:#7bd8a8; --warn:#e5a878; --code:#1b2230;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+  header{margin-bottom:28px}
+  h1{font-size:26px;margin:0 0 8px;letter-spacing:.2px}
+  .sub{color:var(--muted);margin:0}
+  .hiddenNotice{background:var(--panel2);border:1px solid var(--line);border-left:6px solid var(--accent2);
+    border-radius:10px;padding:12px 14px;margin:18px 0;color:var(--warn);font-size:14px}
+  .hiddenNotice b{color:var(--ink)}
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:22px 0}
+  .toc h2{font-size:16px;margin:0 0 10px}
+  .toc ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+  .toc li{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+  .toc a{color:var(--accent);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  .toc b{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0}
+  h2{font-size:18px;margin:0 0 6px}
+  h3{font-size:15px;margin:14px 0 6px;color:var(--accent)}
+  p{margin:6px 0}
+  .muted{color:var(--muted)}
+  .lead{font-size:15px;color:var(--ink)}
+  .panel{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--ink);white-space:pre;overflow:auto;max-height:220px}
+  .flow{margin:10px 0}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;font-size:13px}
+  .legend span{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+  .legend b{color:var(--accent2)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .card .t{font-weight:600;color:var(--accent);font-size:14px;margin-bottom:4px}
+  .card .d{color:var(--muted);font-size:13px}
+  .vis{border:1px solid var(--line);border-radius:10px;background:var(--code);padding:14px;margin:10px 0}
+  .vis svg{display:block;margin:0 auto;max-width:100%}
+  .diagramTitle{font-size:13px;color:var(--muted);margin:4px 0 10px;text-align:center}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .col{flex:1;min-width:240px}
+  .mini{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
+  .mini b{color:var(--accent2)}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:6px;border:1px solid rgba(255,255,255,.15)}
+  .note{background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);margin:12px 0}
+  footer{margin-top:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  .pill{background:var(--accent);color:#08222b;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Panduan Anggota — AlgoVisualizer</h1>
+  <p class="sub">Halaman ini tiga tidak ada tautan dari halaman depan. Akses hanya dengan mengetik alamatnya secara manual.</p>
+</header>
+
+<div class="hiddenNotice">
+  <b>Halaman tersembunyi untuk anggota kelompok.</b> Isi halaman ini hanya penjelasan arsitektur dan cara kerja sistem projek, bukan panduan pengembangan atau cara mengubah kode. Jika kamu tidak anggota kelompok ini, tidak perlu membaca halaman ini.
+</div>
+
+<div class="toc">
+  <h2>Isi</h2>
+  <ul>
+    <li><a href="#overview">1. Gambaran besar</a><b>Apa ini, siapaPAKai, dan apa yang dilayari</b></li>
+    <li><a href="#arch">2. Arsitektur sistem</a><b>Bagaimana bagian-bagiannya terhubung</b></li>
+    <li><a href="#flow">3. Alur permintaan</a><b>Langkah demi langkah dari klik tombol sampai tampilan bergerak</b></li>
+    <li><a href="#backend">4. Backend (Spring Boot)</a><b>Controller, layanan, dan rekaman langkah</b></li>
+    <li><a href="#frontend">5. Frontend (halaman web)</a><b>Panel kiri, kanan, dan pemutar langkah</b></li>
+    <li><a href="#snapshot">6. Pola snapshot</a><b>Cara setiap langkah algoritma direkam dan diputar</b></li>
+    <li><a href="#menus">7. Enam menu dan maksudnya</a><b>Menu 1–6, data, dan operasi</b></li>
+    <li><a href="#datastruct">8. Representasi struktur data</a><b>Bagaimana state dikirim dari backend ke frontend</b></li>
+    <li><a href="#visuals">9. Visualisasi cara kerja</a><b>Diagram alur, sequence, dan ilustrasi struktur</b></li>
+  </ul>
+</div>
+
+<!-- ============ 1. GAMBARAN BESAR ============ -->
+<section id="overview">
+  <h2>1. Gambaran besar</h2>
+  <p class="lead">AlgoVisualizer adalah aplikasi web berbasis <b>Java / Spring Boot</b> yang membantu anggota kelompok memahami beberapa struktur data dan algoritma dasar lewat simulasi langkah demi langkah.</p>
+
+  <p>Aplikasi ini bukan media pembelajaran interaktif yang luas. Fokusnya terbatas:</p>
+  <div class="cards">
+    <div class="card"><div class="t">Tujuan</div><div class="d">Menunjukkan bagaimana algoritma dan struktur data bekerja, langkah per langkah, dengan rekaman yang bisa diputar.</div></div>
+    <div class="card"><div class="t">SiapaPAKai</div><div class="d">Anggota kelompok yang ingin memahami implementasi dalam projek, atau mempelajari algoritma yang ada di sini.</div></div>
+    <div class="card"><div class="t">Yang disediakan</div><div class="d">Enam menu dengan simulasi Insertion Sort, Set, Linked List, Binary Search Tree, Hash Table, dan Graf BFS.</div></div>
+    <div class="card"><div class="t">CaraPAKai</div><div class="d">Buka halaman depan, pilih menu, atur data dan operasi, lalu tekan tombol simulasi. Hasilnya muncul di panel kode dan pemutar langkah.</div></div>
+  </div>
+
+  <div class="note">
+    Halaman ini <b>tidak</b> menjelaskan cara menambah menu baru, mengubah struktur data, atau pengembangan lebih lanjut. Penjelasan hanya terbatas pada arsitektur dan sistem yang sudah ada.
+  </div>
+</section>
+
+<!-- ============ 2. ARSITEKTUR ============ -->
+<section id="arch">
+  <h2>2. Arsitektur sistem</h2>
+  <p class="lead">Aplikasi dibagi menjadi dua lapisan utama: <b>backend</b> yang memproses simulasi dalam bentuk rekaman langkah, dan <b>frontend</b> yang menampilkan kode serta memutar rekaman tersebut.</p>
+
+  <div class="flow">
+    <svg width="760" height="420" viewBox="0 0 760 420" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fb3d4"/>
+        </marker>
+      </defs>
+      <rect x="20" y="20" width="300" height="120" rx="12" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="170" y="58" text-anchor="middle" fill="#5fb3d4" font-size="15" font-weight="600">Browser / Frontend</text>
+      <text x="170" y="78" text-anchor="middle" fill="#8b97a8" font-size="12">Halaman web (index.html)</text>
+      <text x="170" y="94" text-anchor="middle" fill="#8b97a8" font-size="12">Panel kode + pemutar langkah</text>
+
+      <rect x="420" y="20" width="320" height="120" rx="12" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="580" y="58" text-anchor="middle" fill="#f0a36a" font-size="15" font-weight="600">Backend (Spring Boot)</text>
+      <text x="580" y="78" text-anchor="middle" fill="#8b97a8" font-size="12">Controller → Service → SnapshotRecorder</text>
+      <text x="580" y="94" text-anchor="middle" fill="#8b97a8" font-size="12">Menyusun kode + langkah simulasi</text>
+
+      <rect x="190" y="200" width="380" height="110" rx="12" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="380" y="238" text-anchor="middle" fill="#7bd8a8" font-size="15" font-weight="600">API / Respons</text>
+      <text x="380" y="258" text-anchor="middle" fill="#8b97a8" font-size="12">GET /api/menus — daftar menu</text>
+      <text x="380" y="274" text-anchor="middle" fill="#8b97a8" font-size="12">POST /api/simulate/{menu} — hasil simulasi</text>
+      <text x="380" y="290" text-anchor="middle" fill="#8b97a8" font-size="12">Respons berisi kode sumber dan snapshot langkah</text>
+
+      <line x1="320" y1="135" x2="320" y2="195" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="440" y1="135" x2="440" y2="195" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="342" y="158" fill="#8b97a8" font-size="11">meminta</text>
+      <text x="418" y="158" fill="#8b97a8" font-size="11">memproses</text>
+
+      <line x1="320" y1="305" x2="320" y2="345" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="342" y="328" fill="#8b97a8" font-size="11">respon</text>
+
+      <rect x="20" y="345" width="300" height="55" rx="12" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="170" y="374" text-anchor="middle" fill="#8b97a8" font-size="13">Frontend memutar langkah (play / pause / next / prev / reset)</text>
+
+      <line x1="440" y1="305" x2="440" y2="345" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr)"/>
+    </svg>
+    <div class="diagramTitle">Gambar 1 — Hubungan antar bagian aplikasi</div>
+  </div>
+
+  <h3>Lapisan utama</h3>
+  <div class="cards">
+    <div class="card"><div class="t">Frontend (halaman web)</div><div class="d">Berinteraksi dengan pengguna. Menampilkan daftar menu, formulir input, panel kode Java, dan pemutar langkah.</div></div>
+    <div class="card"><div class="t">Controller (REST API)</div><div class="d">Menerima permintaan dari frontend, memilih layanan yang sesuai, lalu mengembalikan hasil simulasi.</div></div>
+    <div class="card"><div class="t">Layanan (Service)</div><div class="d">Setiap menu punya layanan sendiri yang menjalankan algoritma sekaligus merekam setiap langkahnya.</div></div>
+    <div class="card"><div class="t">SnapshotRecorder</div><div class="d">Pencatat bersama untuk semua menu. Setiap langkah tersebut rekaman satu snapshot yang bisa diputar.</div></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="swatch" style="background:#5fb3d4"></span>Komunikasi antara frontend dan backend</span>
+    <span><span class="swatch" style="background:#f0a36a"></span>Pemrosesan di backend</span>
+    <span><span class="swatch" style="background:#7bd8a8"></span>Respons berupa rekaman langkah</span>
+    <span><span class="swatch" style="background:#1b2230;border-color:#5fb3d4"></span>Kode sumber yang ditampilkan di panel kiri</span>
+  </div>
+</section>
+
+<!-- ============ 3. ALUR PERMINTAAN ============ -->
+<section id="flow">
+  <h2>3. Alur permintaan</h2>
+  <p class="lead">Saat pengguna menjalankan simulasi, satu permintaan kecil dikirim dari halaman web ke backend, lalu backend mengembalikan rekaman lengkap.</p>
+
+  <div class="flow">
+    <svg width="760" height="340" viewBox="0 0 760 340" aria-hidden="true">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fb3d4"/>
+        </marker>
+      </defs>
+      <rect x="20" y="20" width="200" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="120" y="45" text-anchor="middle" fill="#e6edf3" font-size="13">1. Pilih menu &amp; atur input</text>
+
+      <rect x="280" y="20" width="200" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="380" y="45" text-anchor="middle" fill="#5fb3d4" font-size="13">2. Kirim permintaan ke /api/simulate/{menu}</text>
+
+      <rect x="540" y="20" width="200" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="640" y="45" text-anchor="middle" fill="#f0a36a" font-size="13">3. Layanan menjalankan algoritma + merekam snapshot</text>
+
+      <rect x="20" y="100" width="200" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="120" y="125" text-anchor="middle" fill="#e6edf3" font-size="13">4. Backend kembalikan kode + daftar langkah</text>
+
+      <rect x="280" y="100" width="200" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="380" y="125" text-anchor="middle" fill="#5fb3d4" font-size="13">5. Frontend menampilkan kode di panel kiri</text>
+
+      <rect x="540" y="100" width="200" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="640" y="125" text-anchor="middle" fill="#7bd8a8" font-size="13">6. Pemutar langkah memutar rekaman</text>
+
+      <line x1="220" y1="50" x2="280" y2="50" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="480" y1="50" x2="540" y2="50" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="580" y1="80" x2="580" y2="100" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="220" y1="130" x2="280" y2="130" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="480" y1="130" x2="540" y2="130" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <rect x="20" y="200" width="300" height="110" rx="12" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="170" y="230" text-anchor="middle" fill="#e6edf3" font-size="13">Apa yang dikirim dari backend?</text>
+      <text x="170" y="252" text-anchor="middle" fill="#8b97a8" font-size="12">- Kode sumber menu yang bersangkutan</text>
+      <text x="170" y="268" text-anchor="middle" fill="#8b97a8" font-size="12">- Daftar snapshot (nomor langkah, deskripsi, state, penunjuk)</text>
+      <text x="170" y="284" text-anchor="middle" fill="#8b97a8" font-size="12">- Informasi tambahan: algoritma, mode, input, dan statistik singkat</text>
+
+      <rect x="340" y="200" width="380" height="110" rx="12" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="530" y="230" text-anchor="middle" fill="#e6edf3" font-size="13">Apa yang dilakukan frontend?</text>
+      <text x="530" y="252" text-anchor="middle" fill="#8b97a8" font-size="12">- Menampilkan kode dengan baris yang aktif disorot</text>
+      <text x="530" y="268" text-anchor="middle" fill="#8b97a8" font-size="12">- Menampilkan state struktur data (array, list, tree, bucket, graf)</text>
+      <text x="530" y="284" text-anchor="middle" fill="#8b97a8" font-size="12">- Memutar langkah sesuai deskripsi tiap snapshot</text>
+    </svg>
+    <div class="diagramTitle">Gambar 2 — Alur permintaan dari klik tombol sampai tampilan bergerak</div>
+  </div>
+</section>
+
+<!-- ============ 4. BACKEND ============ -->
+<section id="backend">
+  <h2>4. Backend (Spring Boot)</h2>
+  <p class="lead">Backend dibangun dengan <b>Spring Boot</b> dan berjalan sebagai satu aplikasi kecil bernama <b>AlgoVisualizerApplication</b>. Aplikasi ini hanya menyediakan API, bukan halaman HTML yang kompleks.</p>
+
+  <h3>Controller: gerbang masuk permintaan</h3>
+  <p>Controller berada di <code>SimulationController</code> dan menangani dua endpoint utama:</p>
+  <div class="panel">GET    /api/menus
+POST   /api/simulate/{menu}</div>
+  <div class="row">
+    <div class="col mini"><b>GET /api/menus</b><br>Mengembalikan daftar 6 menu lengkap dengan status, contoh data, batas input, dan pilihan operasi. Digunakan halaman depan untuk menampilkan menu.</div>
+    <div class="col mini"><b>POST /api/simulate/{menu}</b><br>Endpoint inti. Menerima pilihan menu, mode, data, dan operasi. Mengembalikan objek simulasi yang berisi kode dan seluruh rekaman langkah.</div>
+  </div>
+
+  <h3>Layanan: executor dan pencatat</h3>
+  <p>Backend memiliki satu layanan per menu. Layanan ini bukan sekadar “jalankan algoritma”. Layanan menjalankan algoritma <b>sambil merekam</b> setiap langkah penting ke dalam rekaman snapshot.</p>
+  <div class="cards">
+    <div class="card"><div class="t">SortingService (Menu 1)</div><div class="d">Insertion Sort. Mencatat setiap iterasi, pergeseran elemen, dan penempatan kunci.</div></div>
+    <div class="card"><div class="t">SetService (Menu 2)</div><div class="d">Set / Himpunan dengan array manual. Menerjemahkan proses insert dan pencarian linear satu per satu.</div></div>
+    <div class="card"><div class="t">LinkedListService (Menu 3)</div><div class="d">Singly Linked List. Mencatat penambahan di akhir, di depan, dan penghapusan ekor.</div></div>
+    <div class="card"><div class="t">BstService (Menu 4)</div><div class="d">Binary Search Tree. Mencatat penelusuran dari akar, perbandingan, dan penambahan node.</div></div>
+    <div class="card"><div class="t">HashTableService (Menu 5)</div><div class="d">Hash Table dengan separate chaining. Mencatat penentuan index, collision, dan penelusuran rantai.</div></div>
+    <div class="card"><div class="t">GraphBfsService (Menu 6)</div><div class="d">Graf BFS. Mencatat enqueue, dequeue, kunjungan simpul, dan urutan penelusuran.</div></div>
+  </div>
+
+  <div class="note">
+    Layanan-layanan ini menerima data, menjalankan algoritmanya, lalu mengembalikan objek <code>SimulationResponse</code> yang berisi kode sumber dan rekaman langkah. Frontend tidak perlu tahu detail algoritma; frontend cukup membaca rekaman tersebut dan memutar langkah-langkahnya.
+  </div>
+
+  <h3>Rekaman bersama: SnapshotRecorder</h3>
+  <p><code>SnapshotRecorder</code> adalah satu mekanisme pencatatan yang digunakan semua layanan. Cara kerjanya sederhana: setiap kali algoritma mencapai titik penting, layanan mencatat satu snapshot. Nomor langkah diisi sendiri secara berurutan mulai dari 1.</p>
+  <div class="panel">Satu snapshot berisi:
+- Nomor langkah
+- Baris kode yang sedang "aktif"
+- Deskripsi dalam Bahasa Indonesia
+- State struktur data pada saat itu
+- Penunjuk (variabel bantu seperti i, j, key, head, curr, front, dst.)
+- Elemen yang sedang diproses / disorot</div>
+</section>
+
+<!-- ============ 5. FRONTEND ============ -->
+<section id="frontend">
+  <h2>5. Frontend (halaman web)</h2>
+  <p class="lead">Halaman depan adalah satu halaman statis yang terdiri dari beberapa panel. Frontend berkomunikasi dengan backend hanya lewat dua permintaan HTTP yang sudah disebutkan di bagian arsitektur.</p>
+
+  <h3>Panel utama di halaman depan</h3>
+  <div class="cards">
+    <div class="card"><div class="t">Panel menu</div><div class="d">Menampilkan daftar 6 menu beserta status dan cara mengaturnya. Pengguna memilih satu menu untuk disimulasikan.</div></div>
+    <div class="card"><div class="t">Panel input</div><div class="d">Berdasarkan menu yang dipilih, frontend menampilkan formulir input (angka / teks) dan pilihan operasi.</div></div>
+    <div class="card"><div class="t">Panel kode Java</div><div class="d">Menampilkan kode sumber menu yang bersangkutan. Saat simulasi diputar, baris yang sedang aktif akan disorot sesuai rekaman.</div></div>
+    <div class="card"><div class="t">Panel pemutar langkah</div><div class="d">Menampilkan deskripsi tiap langkah dan tombol play / pause / next / prev / reset. State struktur data juga ditampilkan di sini atau di panel pendamping.</div></div>
+  </div>
+
+  <div class="row">
+    <div class="col mini"><b>Panel kiri (kode)</b><br>Menunjukkan "di baris berapa algoritma sedang berjalan". Sumbernya adalah string kode yang dikirim dari backend, bukan kode yang ditulis ulang di frontend.</div>
+    <div class="col mini"><b>Panel kanan / bawah (visualisasi state)</b><br>Menampilkan kondisi struktur data setelah setiap langkah, seperti array yang sedang diurutkan, node yang sedang dikunjungi, atau bucket hash table.</div>
+  </div>
+
+  <div class="note">
+    Frontend tidak memproses algoritma sendiri. Seluruh logika algoritma tetap ada di backend; frontend hanya membaca rekaman dan menjalankan tampilan serta pemutaran.
+  </div>
+</section>
+
+<!-- ============ 6. SNAPSHOT ============ -->
+<section id="snapshot">
+  <h2>6. Pola snapshot</h2>
+  <p class="lead">Cara application merekam langkah disebut pola <b>snapshot</b>. Daripada menghitung ulang algoritma di frontend, backend langsung membentuk daftar rekaman lengkap saat simulasi dijalankan.</p>
+
+  <h3>Kenapa pakai cara ini?</h3>
+  <div class="cards">
+    <div class="card"><div class="t">Satu sumber kebenaran</div><div class="d">Kode dan rekaman langkah dihasilkan di backend, jadi yang terlihat di panel kiri dan kanan selalu berasal dari satu proses yang sama.</div></div>
+    <div class="card"><div class="t">Pemutaran yang stabil</div><div class="d">Frontend cukup berpindah dari snapshot ke snapshot. Tidak perlu mengerti algoritma untuk bisa memutar langkah.</div></div>
+    <div class="card"><div class="t">Deskripsi dalam Bahasa Indonesia</div><div class="d">Tiap snapshot membawa penjelasan langkah dalam Bahasa Indonesia, jadi pengguna bisa membaca apa yang terjadi di setiap langkah.</div></div>
+  </div>
+
+  <h3>Isi satu rekaman langkah</h3>
+  <div class="panel">Step #   → urutan langkah
+Active   → baris kode yang aktif (di panel kiri)
+Description → teks penjelasan langkah
+State    → kondisi struktur data saat langkah itu
+Pointers → variabel penunjuk (i, j, key, head, curr, front, dst.)
+Highlight → elemen/node yang sedang diproses</div>
+  <div class="diagramTitle" style="text-align:center;margin-top:6px">Snapshot adalah satu "foto" kondisi algoritma pada saat tertentu.</div>
+
+  <div class="vis">
+    <svg width="480" height="200" viewBox="0 0 480 200" aria-hidden="true">
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fb3d4"/>
+        </marker>
+      </defs>
+      <rect x="20" y="30" width="180" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="110" y="58" text-anchor="middle" fill="#e6edf3" font-size="13">Backend menjalankan</text>
+      <text x="110" y="76" text-anchor="middle" fill="#8b97a8" font-size="12">algoritma</text>
+
+      <rect x="280" y="30" width="180" height="60" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="370" y="58" text-anchor="middle" fill="#5fb3d4" font-size="13">SnapshotRecorder</text>
+      <text x="370" y="76" text-anchor="middle" fill="#8b97a8" font-size="12">menyusun rekaman</text>
+
+      <line x1="200" y1="60" x2="280" y2="60" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <line x1="200" y1="60" x2="280" y2="60" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+      <rect x="130" y="130" width="220" height="50" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="240" y="158" text-anchor="middle" fill="#7bd8a8" font-size="13">Daftar snapshot → Frontend</text>
+
+      <line x1="370" y1="90" x2="240" y2="130" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+      <rect x="380" y="130" width="80" height="50" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="420" y="158" text-anchor="middle" fill="#8b97a8" font-size="12">Play /</text>
+      <text x="420" y="174" text-anchor="middle" fill="#8b97a8" font-size="12">Langkah</text>
+      <line x1="350" y1="155" x2="380" y2="155" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr3)"/>
+    </svg>
+    <div class="diagramTitle">Gambar 3 — Snapshot direkam oleh backend, lalu diputar di frontend</div>
+  </div>
+</section>
+
+<!-- ============ 7. ENAM MENU ============ -->
+<section id="menus">
+  <h2>7. Enam menu dan maksudnya</h2>
+  <p class="lead">Aplikasi ini menyediakan enam menu. Setiap menu mewakili satu struktur data atau algoritma dengan batas input tertentu.</p>
+
+  <h3>Tabel ringkasan</h3>
+  <div class="panel">No   Menu                Kategori        Operasi utama
+1    Insertion Sort       Pengurutan      Sort satu array
+2    Set / Himpunan       ADT Statis      Insert + cek keunikan
+3    Linked List          ADT Dinamis     Append / Prepend / Delete
+4    Binary Search Tree   Tree            Insert / Search
+5    Hash Table           Hashing         Insert / Search
+6    Graf BFS             Graf            BFS dari simpul awal</div>
+
+  <div class="cards">
+    <div class="card"><div class="t">Menu 1 — Insertion Sort</div><div class="d">Mengurutkan array kecil dengan menyisipkan satu per satu. Memperlihatkan proses perbandingan dan pergeseran elemen.</div></div>
+    <div class="card"><div class="t">Menu 2 — Set / Himpunan</div><div class="d">Membangun himpunan dengan array manual dan pencarian linear. Memperlihatkan penolakan item duplikat.</div></div>
+    <div class="card"><div class="t">Menu 3 — Linked List</div><div class="d">List berkait sederhana. Memperlihatkan penambahan di akhir, penambahan di depan, dan penghapusan ekor.</div></div>
+    <div class="card"><div class="t">Menu 4 — Binary Search Tree</div><div class="d">Pohon pencarian biner. Memperlihatkan penelusuran dari akar dan penambahan node di posisi yang tepat.</div></div>
+    <div class="card"><div class="t">Menu 5 — Hash Table</div><div class="d">Tabel hash dengan separate chaining. Memperlihatkan how kunci dipetakan ke bucket dan bagaimana collision ditangani.</div></div>
+    <div class="card"><div class="t">Menu 6 — Graf BFS</div><div class="d">Penelusuran graf lebar. Memperlihatkan urutan kunjungan, antrean, dan simpul yang sudah dikunjungi.</div></div>
+  </div>
+
+  <h3>Mode dan input</h3>
+  <div class="row">
+    <div class="col mini"><b>PRESET</b><br>Memakai contoh data bawaan. Cocok untuk melihat cara kerja algoritma tanpa harus mengisi input manual.</div>
+    <div class="col mini"><b>MANUAL</b><br>Memakai data yang dimasukkan pengguna. Setiap menu memiliki batas jumlah input dan rentang nilai tertentu.</div>
+  </div>
+
+  <div class="note">
+    Beberapa menu memiliki pilihan operasi tambahan, seperti INSERT dan SEARCH pada BST dan Hash Table, atau APPEND / PREPEND / DELETE pada Linked List. Pilihan ini mengubah perilaku simulasi.
+  </div>
+</section>
+
+<!-- ============ 8. REPRESENTASI STRUKTUR DATA ============ -->
+<section id="datastruct">
+  <h2>8. Representasi struktur data</h2>
+  <p class="lead">Saat backend mengembalikan hasil simulasi, struktur data tidak dikirim dalam bentuk yang harus dijalankan kembali di frontend. Bentuk yang dikirim adalah <b>representasi kumpulan informasi</b> yang cukup untuk ditampilkan.</p>
+
+  <h3>Contoh bentuk state per menu</h3>
+  <div class="cards">
+    <div class="card"><div class="t">Insertion Sort</div><div class="d">Array angka yang sedang diurutkan, ditambah informasi seberapa jauh bagian terurut.</div></div>
+    <div class="card"><div class="t">Set / Himpunan</div><div class="d">Queue input, himpunan yang sudah dibangun, dan daftar item yang ditolak.</div></div>
+    <div class="card"><div class="t">Linked List</div><div class="d">Daftar node dengan urutan, pointer head, dan nextId untuk menunjukkan hubungan antar node.</div></div>
+    <div class="card"><div class="t">Binary Search Tree</div><div class="d">Daftar node dengan nilai, anak kiri/kanan, kedalaman, dan urutan in-order untuk posisi horizontal.</div></div>
+    <div class="card"><div class="t">Hash Table</div><div class="d">Tabel 7 bucket, masing-masing berisi rantai node dengan key dan value. Menunjukkan collisions dan bucket yang terisi.</div></div>
+    <div class="card"><div class="t">Graf BFS</div><div class="d">Daftar simpul dengan status visited / inQueue, kedalaman, antrean, urutan kunjungan, dan edge yang dipakai.</div></div>
+  </div>
+
+  <div class="note">
+    Frontend membaca informasi tersebut dan merendernya kembali sebagai diagram atau teks. Kalau state berubah dari satu langkah ke langkah berikutnya, tampilan ikut berubah sesuai rekaman.
+  </div>
+</section>
+
+<!-- ============ 9. VISUALISASI CARA KERJA ============ -->
+<section id="visuals">
+  <h2>9. Visualisasi cara kerja</h2>
+  <p class="lead">Bagian ini menampilkan beberapa ilustrasi cara kerja sistem dan struktur data yang disediakan aplikasi.</p>
+
+  <h3>9.1 Alur data dari pengguna sampai rekaman</h3>
+  <div class="vis">
+    <svg width="720" height="260" viewBox="0 0 720 260" aria-hidden="true">
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fb3d4"/>
+        </marker>
+      </defs>
+      <rect x="20" y="20" width="140" height="70" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="90" y="50" text-anchor="middle" fill="#e6edf3" font-size="13">Pengguna</text>
+      <text x="90" y="66" text-anchor="middle" fill="#8b97a8" font-size="11">pilih menu + input</text>
+
+      <rect x="210" y="20" width="140" height="70" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="280" y="50" text-anchor="middle" fill="#5fb3d4" font-size="13">Frontend</text>
+      <text x="280" y="66" text-anchor="middle" fill="#8b97a8" font-size="11">kirim permintaan</text>
+
+      <rect x="400" y="20" width="140" height="70" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="470" y="50" text-anchor="middle" fill="#f0a36a" font-size="13">Controller</text>
+      <text x="470" y="66" text-anchor="middle" fill="#8b97a8" font-size="11">terima &amp; pilih layanan</text>
+
+      <rect x="590" y="20" width="110" height="70" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="645" y="50" text-anchor="middle" fill="#7bd8a8" font-size="13">Service</text>
+      <text x="645" y="66" text-anchor="middle" fill="#8b97a8" font-size="11">jalankan + rekam</text>
+
+      <line x1="160" y1="55" x2="210" y2="55" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <line x1="350" y1="55" x2="400" y2="55" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <line x1="540" y1="55" x2="590" y2="55" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+      <rect x="210" y="120" width="140" height="70" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="280" y="150" text-anchor="middle" fill="#5fb3d4" font-size="13">Frontend</text>
+      <text x="280" y="166" text-anchor="middle" fill="#8b97a8" font-size="11">terima rekaman</text>
+
+      <rect x="400" y="120" width="140" height="70" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="470" y="150" text-anchor="middle" fill="#7bd8a8" font-size="13">Panel kode</text>
+      <text x="470" y="166" text-anchor="middle" fill="#8b97a8" font-size="11">sorot baris aktif</text>
+
+      <rect x="590" y="120" width="110" height="70" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="645" y="150" text-anchor="middle" fill="#7bd8a8" font-size="13">Pemutar</text>
+      <text x="645" y="166" text-anchor="middle" fill="#8b97a8" font-size="11">play langkah</text>
+
+      <line x1="470" y1="90" x2="470" y2="120" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <line x1="540" y1="155" x2="590" y2="155" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr4)"/>
+    </svg>
+    <div class="diagramTitle">Gambar 4 — Alur data dari pilihan pengguna sampai rekaman diputar</div>
+  </div>
+
+  <h3>9.2 Ilustrasi Hash Table (Menu 5)</h3>
+  <p class="muted">Contoh kecil: tabel dengan 7 bucket dan hash sederhana key % 7.</p>
+  <div class="vis">
+    <svg width="480" height="260" viewBox="0 0 480 260" aria-hidden="true">
+      <defs>
+        <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fb3d4"/>
+        </marker>
+      </defs>
+      <rect x="30" y="30" width="60" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="60" y="54" text-anchor="middle" fill="#e6edf3" font-size="13">15</text>
+
+      <rect x="130" y="30" width="60" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="160" y="54" text-anchor="middle" fill="#e6edf3" font-size="13">22</text>
+
+      <rect x="30" y="120" width="60" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="60" y="144" text-anchor="middle" fill="#e6edf3" font-size="13">8</text>
+
+      <rect x="130" y="120" width="60" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="160" y="144" text-anchor="middle" fill="#e6edf3" font-size="13">19</text>
+
+      <rect x="30" y="210" width="60" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="60" y="234" text-anchor="middle" fill="#8b97a8" font-size="12">29</text>
+
+      <rect x="270" y="30" width="70" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="305" y="54" text-anchor="middle" fill="#7bd8a8" font-size="13">Bucket 1</text>
+
+      <rect x="270" y="120" width="70" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="305" y="144" text-anchor="middle" fill="#7bd8a8" font-size="13">Bucket 1</text>
+
+      <rect x="270" y="210" width="70" height="40" rx="8" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="305" y="234" text-anchor="middle" fill="#7bd8a8" font-size="13">Bucket 1</text>
+
+      <line x1="90" y1="50" x2="270" y2="50" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <line x1="190" y1="50" x2="270" y2="50" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="190" y="44" text-anchor="middle" fill="#8b97a8" font-size="11">15 % 7 = 1</text>
+      <text x="130" y="44" text-anchor="middle" fill="#8b97a8" font-size="11">22 % 7 = 1</text>
+
+      <line x1="90" y1="140" x2="270" y2="140" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="120" y="134" text-anchor="middle" fill="#8b97a8" font-size="11">8 % 7 = 1</text>
+
+      <line x1="190" y1="140" x2="270" y2="140" stroke="#f0a36a" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="130" y="134" text-anchor="middle" fill="#f0a36a" font-size="11">collision</text>
+
+      <line x1="90" y1="230" x2="270" y2="230" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="120" y="224" text-anchor="middle" fill="#8b97a8" font-size="11">29 % 7 = 1</text>
+
+      <text x="160" y="244" text-anchor="middle" fill="#f0a36a" font-size="12">rantai bucket 1</text>
+    </svg>
+    <div class="diagramTitle">Gambar 5 — Beberapa key yang hash-nya sama tetap menempati satu bucket dalam bentuk rantai</div>
+  </div>
+
+  <h3>9.3 Ilustrasi Binary Search Tree (Menu 4)</h3>
+  <div class="vis">
+    <svg width="460" height="300" viewBox="0 0 460 300" aria-hidden="true">
+      <defs>
+        <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fb3d4"/>
+        </marker>
+      </defs>
+      <rect x="190" y="20" width="80" height="40" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="230" y="44" text-anchor="middle" fill="#e6edf3" font-size="14">50</text>
+
+      <rect x="60" y="110" width="80" height="40" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="100" y="134" text-anchor="middle" fill="#e6edf3" font-size="14">30</text>
+
+      <rect x="320" y="110" width="80" height="40" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="360" y="134" text-anchor="middle" fill="#e6edf3" font-size="14">70</text>
+
+      <rect x="20" y="210" width="80" height="40" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="60" y="234" text-anchor="middle" fill="#e6edf3" font-size="14">20</text>
+
+      <rect x="110" y="210" width="80" height="40" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="150" y="234" text-anchor="middle" fill="#e6edf3" font-size="14">40</text>
+
+      <rect x="290" y="210" width="80" height="40" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="330" y="234" text-anchor="middle" fill="#e6edf3" font-size="14">60</text>
+
+      <rect x="380" y="210" width="80" height="40" rx="10" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="420" y="234" text-anchor="middle" fill="#e6edf3" font-size="14">80</text>
+
+      <line x1="230" y1="60" x2="100" y2="110" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <line x1="230" y1="60" x2="360" y2="110" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <text x="120" y="85" text-anchor="middle" fill="#8b97a8" font-size="11">kiri (&lt;)</text>
+      <text x="350" y="85" text-anchor="middle" fill="#8b97a8" font-size="11">kanan (&gt;)</text>
+
+      <line x1="100" y1="150" x2="60" y2="210" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <line x1="100" y1="150" x2="150" y2="210" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <line x1="360" y1="150" x2="330" y2="210" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <line x1="360" y1="150" x2="420" y2="210" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr6)"/>
+
+      <text x="230" y="270" text-anchor="middle" fill="#8b97a8" font-size="13">Nilai lebih kecil → kiri, nilai lebih besar → kanan</text>
+    </svg>
+    <div class="diagramTitle">Gambar 6 — Pohon pencarian biner dengan aturan penempatan nilai</div>
+  </div>
+
+  <h3>9.4 Ilustrasi Graf BFS (Menu 6)</h3>
+  <div class="vis">
+    <svg width="480" height="280" viewBox="0 0 480 280" aria-hidden="true">
+      <defs>
+        <marker id="arr7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fb3d4"/>
+        </marker>
+      </defs>
+      <circle cx="80" cy="70" r="28" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="80" y="76" text-anchor="middle" fill="#e6edf3" font-size="16">A</text>
+
+      <circle cx="240" cy="40" r="28" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="240" y="46" text-anchor="middle" fill="#e6edf3" font-size="16">B</text>
+
+      <circle cx="240" cy="150" r="28" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="240" y="156" text-anchor="middle" fill="#e6edf3" font-size="16">C</text>
+
+      <circle cx="400" cy="70" r="28" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="400" y="76" text-anchor="middle" fill="#e6edf3" font-size="16">D</text>
+
+      <circle cx="240" cy="250" r="28" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="240" y="256" text-anchor="middle" fill="#e6edf3" font-size="16">E</text>
+
+      <circle cx="400" cy="250" r="28" fill="#1b2230" stroke="#27303d" stroke-width="1.5"/>
+      <text x="400" y="256" text-anchor="middle" fill="#e6edf3" font-size="16">F</text>
+
+      <line x1="107" y1="70" x2="213" y2="44" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <line x1="107" y1="70" x2="213" y2="144" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <line x1="267" y1="42" x2="373" y2="70" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <line x1="267" y1="152" x2="373" y2="246" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <line x1="373" y1="70" x2="427" y2="246" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <line x1="267" y1="252" x2="373" y2="248" stroke="#5fb3d4" stroke-width="1.5" marker-end="url(#arr7)"/>
+
+      <text x="155" y="30" text-anchor="middle" fill="#8b97a8" font-size="12">A-B</text>
+      <text x="120" y="110" text-anchor="middle" fill="#8b97a8" font-size="12">A-C</text>
+      <text x="320" y="55" text-anchor="middle" fill="#8b97a8" font-size="12">B-D</text>
+      <text x="330" y="200" text-anchor="middle" fill="#8b97a8" font-size="12">C-E</text>
+      <text x="405" y="165" text-anchor="middle" fill="#8b97a8" font-size="12">D-F</text>
+      <text x="300" y="265" text-anchor="middle" fill="#8b97a8" font-size="12">E-F</text>
+
+      <rect x="150" y="20" width="100" height="24" rx="6" fill="#7bd8a8" opacity="0.25"/>
+      <text x="200" y="36" text-anchor="middle" fill="#7bd8a8" font-size="12" font-weight="600">Mulai BFS dari A</text>
+    </svg>
+    <div class="diagramTitle">Gambar 7 — Contoh graf dengan penelusuran BFS yang dimulai dari satu simpul awal</div>
+  </div>
+
+  <div class="note">
+    Gambar di atas hanya ilustrasi cara kerja, bukan representasi eksak yang muncul di aplikasi. Bentuk tampilan di aplikasi dibentuk dari representasi state yang dikirim backend.
+  </div>
+</section>
+
+<footer>
+  Halaman ini adalah penjelasan arsitektur dan sistem untuk anggota kelompok. Jika kamu menemukan halaman ini tanpa mengetahuinya, kemungkinan kamu mengetik alamatnya secara tidak sengaja.
+</footer>
+
+</div>
+</body>
+</html>
