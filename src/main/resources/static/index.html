@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>ALGO VISUALIZER — Struktur Data &amp; Algoritma</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind via CDN sesuai spec; seluruh styling utama ada di css/style.css -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <!-- 1. HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            ALGO VISUALIZER
+            <small>STRUKTUR DATA &amp; ALGORITMA // JAVA TRACER</small>
+        </div>
+        <div class="topbar-right">
+            <span class="status" id="status" data-state="READY">READY</span>
+        </div>
+    </header>
+
+    <!-- 2. NAVIGASI 6 MENU -->
+    <nav class="menu-nav" id="menu-nav" aria-label="Daftar materi"></nav>
+
+    <!-- 3. CONTROL BAR & INPUT PANEL -->
+    <section class="control-panel">
+        <div class="control-block">
+            <span class="control-label">MODE DATA</span>
+            <div class="toggle" id="mode-toggle">
+                <button type="button" class="toggle-btn is-active" data-mode="PRESET">PRESET</button>
+                <button type="button" class="toggle-btn" data-mode="MANUAL">MANUAL</button>
+            </div>
+        </div>
+
+        <div class="control-block control-block--grow">
+            <span class="control-label" id="input-label">DATA PRESET</span>
+            <div id="preset-view" class="preset-view">
+                <span class="preset-chip" id="preset-chips">[ 34, 12, 45, 9, 27, 18 ]</span>
+            </div>
+            <div id="manual-view" class="manual-view" hidden>
+                <input type="text" id="manual-input" class="input" autocomplete="off" spellcheck="false"
+                       placeholder="34, 12, 45, 9, 27, 18">
+                <span class="hint" id="input-hint"></span>
+            </div>
+        </div>
+
+        <div class="control-block" id="option-block" hidden>
+            <span class="control-label" id="option-label">OPERASI</span>
+            <select id="option-select" class="input select" aria-label="Operasi menu"></select>
+        </div>
+
+        <div class="control-block">
+            <button type="button" class="btn btn--green" id="btn-simulate">SIMULATE</button>
+        </div>
+
+        <p class="error" id="error-box" role="alert"></p>
+    </section>
+
+    <!-- 4. PLAYER BAR -->
+    <section class="player-bar">
+        <button type="button" class="btn btn--ghost" id="btn-reset" title="Kembali ke langkah 1">|&lt; RESET</button>
+        <button type="button" class="btn btn--ghost" id="btn-prev" title="Langkah sebelumnya">&lt; PREV</button>
+        <button type="button" class="btn" id="btn-play" title="Putar / jeda">PLAY</button>
+        <button type="button" class="btn btn--ghost" id="btn-next" title="Langkah berikutnya">NEXT &gt;</button>
+
+        <div class="speed-block">
+            <label class="control-label" for="speed">SPEED</label>
+            <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1">
+            <span class="speed-value" id="speed-value">1.0x</span>
+        </div>
+
+        <span class="step-counter" id="step-counter">STEP 00 / 00</span>
+    </section>
+
+    <!-- 5. SPLIT WORKSPACE -->
+    <main class="workspace">
+
+        <!-- Panel kiri: kanvas + terminal -->
+        <section class="panel">
+            <div class="panel-head">
+                <span id="canvas-title">CANVAS // INSERTION SORT</span>
+                <span class="panel-tag" id="canvas-meta">n = 0</span>
+            </div>
+
+            <div class="canvas" id="canvas">
+                <p class="empty-state">TEKAN <b>SIMULATE</b> UNTUK MULAI</p>
+            </div>
+
+            <div class="legend" id="legend">
+                <span class="legend-item"><i class="swatch swatch--key"></i>KEY</span>
+                <span class="legend-item"><i class="swatch swatch--compare"></i>DIBANDINGKAN / DIGESER</span>
+                <span class="legend-item"><i class="swatch swatch--sorted"></i>SUDAH TERURUT</span>
+                <span class="legend-item"><i class="swatch swatch--idle"></i>BELUM TERURUT</span>
+            </div>
+
+            <div class="terminal">
+                <div class="terminal-head">TERMINAL LOG</div>
+                <p id="terminal-log">Menunggu simulasi...</p>
+            </div>
+        </section>
+
+        <!-- Panel kanan: Java code tracer -->
+        <section class="panel">
+            <div class="panel-head">
+                <span>JAVA CODE TRACER</span>
+                <span class="panel-tag" id="code-meta">InsertionSort.java</span>
+            </div>
+            <div class="code-view" id="code-view">
+                <p class="empty-state">KODE JAVA MUNCUL SETELAH SIMULASI</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        TAHAP 6 / 6 — SEMUA MENU READY · RETRO ARCADE EDITION
+    </footer>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/tracer.js"></script>
+<script src="js/player.js"></script>
+    <script src="js/renderers/sort-renderer.js"></script>
+    <script src="js/renderers/set-renderer.js"></script>
+    <script src="js/renderers/linked-list-renderer.js"></script>
+    <script src="js/renderers/bst-renderer.js"></script>
+    <script src="js/renderers/hash-renderer.js"></script>
+    <script src="js/renderers/graph-renderer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
