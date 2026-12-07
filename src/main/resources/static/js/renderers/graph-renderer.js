@@ -2,10 +2,6 @@
    Visited, dan Order di kanan. Visited hijau, simpul aktif kuning. */
 (function () {
     var W = 640;
-    var H = 340;
-    var CX = 320;
-    var CY = 170;
-    var RADIUS = 118;
 
     function escapeHtml(text) {
         return String(text == null ? '' : text)
@@ -14,17 +10,67 @@
             .replace(/>/g, '&gt;');
     }
 
-    function positions(nodes) {
+    function positions(nodes, edges, start) {
+        var adjacency = {};
+        var distances = {};
         var map = {};
-        var total = nodes.length || 1;
-        nodes.forEach(function (node, i) {
-            var angle = -Math.PI / 2 + (2 * Math.PI * i) / total;
-            map[node.id] = {
-                x: CX + RADIUS * Math.cos(angle),
-                y: CY + RADIUS * Math.sin(angle)
-            };
+        var queue = [];
+        var maxDepth = 0;
+
+        nodes.forEach(function (node) {
+            adjacency[node.id] = [];
         });
-        return map;
+
+        edges.forEach(function (edge) {
+            if (adjacency[edge.from] && adjacency[edge.to]) {
+                adjacency[edge.from].push(edge.to);
+                adjacency[edge.to].push(edge.from);
+            }
+        });
+
+        if (adjacency[start]) {
+            distances[start] = 0;
+            queue.push(start);
+        }
+
+        while (queue.length) {
+            var current = queue.shift();
+            adjacency[current].forEach(function (neighbor) {
+                if (distances[neighbor] == null) {
+                    distances[neighbor] = distances[current] + 1;
+                    maxDepth = Math.max(maxDepth, distances[neighbor]);
+                    queue.push(neighbor);
+                }
+            });
+        }
+
+        var layers = {};
+        nodes.forEach(function (node) {
+            var layer = distances[node.id] == null ? maxDepth + 1 : distances[node.id];
+            if (!layers[layer]) {
+                layers[layer] = [];
+            }
+            layers[layer].push(node);
+        });
+
+        var layerNumbers = Object.keys(layers).map(Number);
+        var lastLayer = Math.max.apply(null, layerNumbers);
+        layerNumbers.forEach(function (layer) {
+            var layerNodes = layers[layer];
+            layerNodes.forEach(function (node, index) {
+                map[node.id] = {
+                    x: layerNodes.length === 1 ? W / 2 : 80 + (520 * index) / (layerNodes.length - 1),
+                    y: 52 + layer * 66
+                };
+            });
+        });
+
+        return {
+            nodes: map,
+            height: Math.max(340, 106 + lastLayer * 66),
+            lastLayer: lastLayer,
+            maxDepth: maxDepth
+        };
     }
 
     function edgeMatches(activeEdge, edge) {
@@ -87,7 +133,8 @@
             var order = Array.isArray(state.order) ? state.order : [];
             var current = state.current;
             var activeEdge = state.activeEdge;
-            var pos = positions(nodes);
+            var layout = positions(nodes, edges, state.start);
+            var pos = layout.nodes;
 
             var stage = document.createElement('div');
             stage.className = 'bfs-stage';
@@ -98,10 +145,17 @@
 
             var label = document.createElement('p');
             label.className = 'bfs-label';
-            label.textContent = 'GRAF · ADJACENCY LIST · START ' + (state.start || '—');
+            label.textContent = 'GRAF · LAPISAN DEPTH BFS · START ' + (state.start || '—');
             graphWrap.appendChild(label);
 
-            var svg = '<svg class="bfs-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graf BFS">';
+            var svg = '<svg class="bfs-svg" viewBox="0 0 ' + W + ' ' + layout.height +
+                '" role="img" aria-label="Graf BFS, simpul disusun berdasarkan depth">';
+
+            for (var layer = 0; layer <= layout.lastLayer; layer++) {
+                var layerLabel = layer > layout.maxDepth ? '?' : 'D' + layer;
+                svg += '<text class="bfs-layer-label" x="14" y="' + (57 + layer * 66) + '">' +
+                    layerLabel + '</text>';
+            }
 
             edges.forEach(function (edge) {
                 var from = pos[edge.from];

@@ -138,7 +138,7 @@
                 if (!bucket.chain.length) {
                     row.classList.add('is-empty');
                 }
-                if (isActive && bucket.chain.length) {
+                if (isActive) {
                     row.classList.add('is-active');
                 }
                 if (action === 'COLLISION' && isActive) {

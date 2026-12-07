@@ -27,6 +27,7 @@
                 ? Number(pointers.keyPosition !== undefined ? pointers.keyPosition : pointers.i)
                 : -1;
             var max = Math.max.apply(null, array.concat([1]));
+            var allSorted = array.length > 0 && sortedUntil >= array.length;
 
             var bars = document.createElement('div');
             bars.className = 'bars';
@@ -49,12 +50,12 @@
 
                 var bar = document.createElement('div');
                 bar.className = 'bar';
-                if (isKey) {
+                if (allSorted || isSorted) {
+                    bar.classList.add('is-sorted');
+                } else if (isKey) {
                     bar.classList.add('is-key');
                 } else if (compared) {
                     bar.classList.add('is-compared');
-                } else if (isSorted) {
-                    bar.classList.add('is-sorted');
                 }
                 bar.style.height = Math.max(12, Math.round((value / max) * BAR_MAX_HEIGHT)) + 'px';
 

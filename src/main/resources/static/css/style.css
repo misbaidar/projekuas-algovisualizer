@@ -1404,7 +1404,7 @@ input[type="range"]::-moz-range-thumb {
 
 .bfs-node-rect {
     fill: #05070c;
-    stroke: var(--cyan);
+    stroke: var(--line-soft);
     stroke-width: 3;
 }
 
@@ -1423,17 +1423,20 @@ input[type="range"]::-moz-range-thumb {
     text-anchor: middle;
 }
 
+.bfs-layer-label {
+    fill: var(--muted);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    text-anchor: start;
+    dominant-baseline: middle;
+}
+
 .bfs-tag {
     fill: var(--yellow);
     font-family: 'Press Start 2P', monospace;
     font-size: 6px;
     letter-spacing: 0.5px;
     text-anchor: middle;
-}
-
-.bfs-node-group.is-queued .bfs-node-rect {
-    stroke: var(--cyan);
-    stroke-width: 3;
 }
 
 .bfs-node-group.is-visited .bfs-node-rect {
@@ -1443,6 +1446,15 @@ input[type="range"]::-moz-range-thumb {
 
 .bfs-node-group.is-visited .bfs-node-label {
     fill: var(--green);
+}
+
+.bfs-node-group.is-queued .bfs-node-rect {
+    stroke: var(--cyan);
+    stroke-width: 3;
+}
+
+.bfs-node-group.is-queued .bfs-node-label {
+    fill: var(--cyan);
 }
 
 .bfs-node-group.is-current .bfs-node-rect {
@@ -1513,6 +1525,11 @@ input[type="range"]::-moz-range-thumb {
     border: 2px solid var(--line-soft);
 }
 
+.bfs-chip.is-queue {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
 .bfs-chip.is-front {
     color: var(--yellow);
     border-color: var(--yellow);
@@ -1566,6 +1583,8 @@ input[type="range"]::-moz-range-thumb {
 .swatch--compare { background: var(--magenta); }
 .swatch--sorted { background: var(--green); }
 .swatch--idle { background: var(--cyan); }
+.swatch--queue { background: var(--cyan); }
+.swatch--neutral { background: var(--line-soft); }
 
 /* ---------------------------------------------------------- terminal */
 

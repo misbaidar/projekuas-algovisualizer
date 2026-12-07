@@ -33,33 +33,35 @@
         ],
         'set': [
             ['key', 'ITEM AKTIF'],
-            ['sorted', 'MASUK SET'],
+            ['sorted', 'DITERIMA KE SET'],
             ['compare', 'DITOLAK / DUPLIKAT'],
-            ['idle', 'MENUNGGU DI ANTREAN']
+            ['neutral', 'ANTREAN MENUNGGU'],
+            ['idle', 'WADAH SET / ARAH MASUK']
         ],
         'linked-list': [
             ['key', 'HEAD / NODE AKTIF'],
-            ['sorted', 'NODE BARU TERSAMBUNG'],
-            ['compare', 'NODE DIHAPUS'],
-            ['idle', 'POINTER CURR']
+            ['sorted', 'NODE BARU'],
+            ['compare', 'NODE DIHAPUS / TAIL'],
+            ['idle', 'CURR POINTER / NODE NORMAL']
         ],
         'bst': [
-            ['key', 'CURR / TARGET'],
-            ['sorted', 'DITEMUKAN / TERSAMBUNG'],
-            ['compare', 'JALUR < KIRI / > KANAN'],
-            ['idle', 'JALUR DILEWATI']
+            ['key', 'CURR / NODE BARU MENUNGGU'],
+            ['compare', 'NODE DIBANDINGKAN'],
+            ['sorted', 'NODE BARU / TARGET DITEMUKAN'],
+            ['idle', 'NODE NORMAL / JALUR AKTIF']
         ],
         'hash-table': [
-            ['key', 'NODE SEDANG DIPERIKSA'],
+            ['key', 'NODE / BUCKET AKTIF'],
             ['sorted', 'DITEMUKAN / NODE BARU'],
             ['compare', 'COLLISION'],
-            ['idle', 'RANTAI KOSONG']
+            ['idle', 'ENTRI DALAM RANTAI'],
+            ['neutral', 'BUCKET KOSONG']
         ],
         'graph-bfs': [
-            ['key', 'SIMPUL AKTIF / EDGE'],
-            ['sorted', 'VISITED'],
-            ['compare', 'DALAM QUEUE'],
-            ['idle', 'BELUM DIKUNJUNGI']
+            ['key', 'SIMPUL / EDGE AKTIF · FRONT'],
+            ['sorted', 'VISITED / EDGE PENEMUAN'],
+            ['queue', 'QUEUE / URUTAN BFS'],
+            ['neutral', 'SIMPUL BELUM DIKUNJUNGI / EDGE LAIN']
         ]
     };
 
