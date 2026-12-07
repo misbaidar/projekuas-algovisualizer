@@ -50,7 +50,7 @@ public class SortingService {
             int j = i - 1;
             rec.record(CodeLibrary.InsertionSort.J_INIT,
                     "j = i - 1 = " + j + ". Bandingkan key dengan elemen di kirinya.",
-                    state(arr, i), ptr("i", i, "j", j, "key", key), List.of(i));
+                    state(arr, i), ptr("i", i, "j", j, "key", key, "keyPosition", i), List.of(i));
 
             while (true) {
                 boolean inBounds = j >= 0;
@@ -69,8 +69,8 @@ public class SortingService {
                 }
 
                 rec.record(CodeLibrary.InsertionSort.WHILE, description, state(arr, i),
-                        ptr("i", i, "j", j, "key", key),
-                        inBounds ? List.of(j, i) : List.of(i));
+                        ptr("i", i, "j", j, "key", key, "keyPosition", j + 1),
+                        inBounds ? List.of(j, j + 1) : List.of(j + 1));
 
                 if (!needShift) {
                     break;
@@ -78,22 +78,26 @@ public class SortingService {
 
                 int moved = arr[j];
                 arr[j + 1] = arr[j];
+                arr[j] = key;
                 rec.record(CodeLibrary.InsertionSort.SHIFT,
-                        "arr[" + (j + 1) + "] = arr[" + j + "] = " + moved
-                                + " (geser satu slot ke kanan).",
-                        state(arr, i), ptr("i", i, "j", j, "key", key), List.of(j + 1));
+                        "arr[" + (j + 1) + "] = " + moved + " digeser ke kanan dan key = " + key
+                                + " mengisi slot arr[" + j + "].",
+                        state(arr, i), ptr("i", i, "j", j, "key", key, "keyPosition", j),
+                        List.of(j, j + 1));
 
                 j--;
                 rec.record(CodeLibrary.InsertionSort.J_DEC,
                         "j--  →  j = " + j + ".",
-                        state(arr, i), ptr("i", i, "j", j, "key", key), List.of(i));
+                        state(arr, i), ptr("i", i, "j", j, "key", key, "keyPosition", j + 1),
+                        List.of(j + 1));
             }
 
             int slot = j + 1;
             arr[slot] = key;
             rec.record(CodeLibrary.InsertionSort.PLACE,
                     "arr[" + slot + "] = key = " + key + ". Indeks 0–" + i + " sekarang terurut.",
-                    state(arr, i + 1), ptr("i", i, "j", slot, "key", key), List.of(slot));
+                    state(arr, i + 1), ptr("i", i, "j", slot, "key", key, "keyPosition", slot),
+                    List.of(slot));
         }
 
         List<Object> allIndexes = new ArrayList<>();

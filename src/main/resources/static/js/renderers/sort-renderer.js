@@ -5,6 +5,9 @@
     function pointerLabels(pointers, index) {
         var labels = [];
         Object.keys(pointers || {}).forEach(function (key) {
+            if (key === 'keyPosition') {
+                return;
+            }
             var value = Number(pointers[key]);
             if (!Number.isNaN(value) && value === index) {
                 labels.push(key);
@@ -20,7 +23,9 @@
             var sortedUntil = Number(state.sortedUntil) || 0;
             var pointers = snapshot.pointers || {};
             var highlighted = (snapshot.highlightedIds || []).map(Number);
-            var keyIndex = pointers.key !== undefined ? Number(pointers.i) : -1;
+            var keyIndex = pointers.key !== undefined
+                ? Number(pointers.keyPosition !== undefined ? pointers.keyPosition : pointers.i)
+                : -1;
             var max = Math.max.apply(null, array.concat([1]));
 
             var bars = document.createElement('div');
@@ -28,7 +33,7 @@
 
             array.forEach(function (value, index) {
                 var compared = highlighted.indexOf(index) !== -1;
-                var isKey = index === keyIndex && !compared;
+                var isKey = index === keyIndex;
                 var isSorted = index < sortedUntil;
 
                 var column = document.createElement('div');
@@ -44,10 +49,10 @@
 
                 var bar = document.createElement('div');
                 bar.className = 'bar';
-                if (compared) {
-                    bar.classList.add('is-compared');
-                } else if (isKey) {
+                if (isKey) {
                     bar.classList.add('is-key');
+                } else if (compared) {
+                    bar.classList.add('is-compared');
                 } else if (isSorted) {
                     bar.classList.add('is-sorted');
                 }

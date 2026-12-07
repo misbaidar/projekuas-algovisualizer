@@ -739,7 +739,9 @@
         <a href="#snapshot">Snapshot</a>
         <a href="#pemutar">Pemutar</a>
         <a href="#algoritma">6 algoritma</a>
+        <a href="#api">Kontrak API</a>
         <a href="#batas-sistem">Batas sistem</a>
+        <a href="#berkas">Berkas &amp; menjalankan</a>
     </nav>
 
     <section class="section" id="ringkasan" aria-labelledby="ringkasan-title">
@@ -1219,7 +1221,7 @@
         </div>
     </section>
 
-    <section class="section" aria-labelledby="api-title">
+    <section class="section" id="api" aria-labelledby="api-title">
         <div class="section-head">
             <div class="section-index">07</div>
             <div>
@@ -1296,6 +1298,76 @@
                 <p>Halaman panduan ini tidak muncul pada navigasi utama, tetapi file statis dapat diakses langsung berdasarkan URL. Tidak ada password atau kontrol akses yang melindunginya.</p>
             </article>
         </div>
+    </section>
+
+    <section class="section" id="berkas" aria-labelledby="berkas-title">
+        <div class="section-head">
+            <div class="section-index">09</div>
+            <div>
+                <h2 id="berkas-title">Lampiran · berkas dan cara menjalankan</h2>
+                <p>Peta berkas yang berperan dalam alur di atas, ditambah perintah yang dipakai sehari-hari.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Berkas</th>
+                    <th>Peran</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>controller/SimulationController.java</code></td>
+                    <td>Dua endpoint API, pemilihan service berdasarkan ID menu, dan pemetaan error ke HTTP 400/501.</td>
+                </tr>
+                <tr>
+                    <td><code>service/*Service.java</code> + <code>SnapshotRecorder.java</code></td>
+                    <td>Enam mesin simulasi. Masing-masing memvalidasi input, menjalankan algoritma, dan merekam langkah.</td>
+                </tr>
+                <tr>
+                    <td><code>source/CodeLibrary.java</code></td>
+                    <td>Kode Java yang tampil di tracer beserta konstanta nomor baris untuk <code>activeLine</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>model/StepSnapshot.java</code>, <code>model/SimulationResponse.java</code></td>
+                    <td>Kontrak data yang diserialisasi menjadi JSON dan dikirim ke browser.</td>
+                </tr>
+                <tr>
+                    <td><code>static/js/</code></td>
+                    <td><code>api.js</code> (fetch), <code>app.js</code> (orkestrasi UI), <code>player.js</code> (playback), <code>tracer.js</code> (baris kode), dan <code>renderers/</code> (enam renderer).</td>
+                </tr>
+                <tr>
+                    <td><code>static/index.html</code> + <code>static/css/style.css</code></td>
+                    <td>Kerangka halaman, kontrol, panel, dan seluruh tema tampilan.</td>
+                </tr>
+                <tr>
+                    <td><code>src/test/java/...</code></td>
+                    <td>Pengujian otomatis. Saat ini <code>SortingServiceTest</code> memeriksa snapshot Insertion Sort.</td>
+                </tr>
+                <tr>
+                    <td><code>scripts/dev.cmd</code> + <code>scripts/dev.ps1</code></td>
+                    <td>Menyalin aset statis ke <code>target/classes/static</code> selama Spring Boot berjalan (khusus Windows).</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <h3 style="margin-top: 20px">Perintah menjalankan</h3>
+        <pre class="schema" aria-label="Perintah menjalankan aplikasi"><span class="key"># Windows</span>
+.\mvnw.cmd spring-boot:run
+.\scripts\dev.cmd        <span class="key"># aplikasi + sinkron aset frontend</span>
+
+<span class="key"># Linux / macOS</span>
+./mvnw spring-boot:run
+
+<span class="key"># pengujian otomatis</span>
+./mvnw test</pre>
+        <p class="diagram-caption">
+            Setelah server menyala, aplikasi ada di <code>http://localhost:8080</code>. Port dapat diganti lewat variabel
+            lingkungan <code>PORT</code>, misalnya <code>PORT=18080 ./mvnw spring-boot:run</code>.
+            Halaman ini sendiri tersedia di <code>/kelompok-system-map.html</code> dan tidak ditautkan dari menu aplikasi.
+            Petunjuk lengkap (termasuk paket JAR dan deploy) ada di <code>README.md</code>.
+        </p>
     </section>
 
     <footer class="footer-note">

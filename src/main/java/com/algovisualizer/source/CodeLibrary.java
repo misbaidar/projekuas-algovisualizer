@@ -10,7 +10,7 @@ public final class CodeLibrary {
     private CodeLibrary() {
     }
 
-    /** 13 baris. Lihat konstanta Line di bawah untuk pemetaannya. */
+    /** 14 baris. Lihat konstanta Line di bawah untuk pemetaannya. */
     public static final String INSERTION_SORT = String.join("\n",
             "public static void insertionSort(int[] arr) {",   // 1
             "    int n = arr.length;",                          // 2
@@ -20,11 +20,12 @@ public final class CodeLibrary {
             "",                                                  // 6
             "        while (j >= 0 && arr[j] > key) {",          // 7
             "            arr[j + 1] = arr[j];",                  // 8
-            "            j--;",                                  // 9
-            "        }",                                         // 10
-            "        arr[j + 1] = key;",                         // 11
-            "    }",                                             // 12
-            "}"                                                  // 13
+            "            arr[j] = key;",                         // 9
+            "            j--;",                                  // 10
+            "        }",                                         // 11
+            "        arr[j + 1] = key;",                         // 12
+            "    }",                                             // 13
+            "}"                                                  // 14
     );
 
     /** 38 baris. Kode Menu 2 (Set / Himpunan) - array manual, tanpa library. */
@@ -369,9 +370,9 @@ public final class CodeLibrary {
         public static final int J_INIT = 5;
         public static final int WHILE = 7;
         public static final int SHIFT = 8;
-        public static final int J_DEC = 9;
-        public static final int PLACE = 11;
-        public static final int DONE = 13;
+        public static final int J_DEC = 10;
+        public static final int PLACE = 12;
+        public static final int DONE = 14;
 
         private InsertionSort() {
         }
